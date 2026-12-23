@@ -7,12 +7,6 @@ import ProjectCard from './ProjectCard.astro';
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const t = useTranslations(locale);
 
-// Sort by featured status and then by title
-const sortedProjects = [...projectData].sort((a, b) => {
-  if (a.featured && !b.featured) return -1;
-  if (!a.featured && b.featured) return 1;
-  return b.translations['en'].title.localeCompare(a.translations['en'].title);
-});
 ---
 
 <section
@@ -27,7 +21,7 @@ const sortedProjects = [...projectData].sort((a, b) => {
     </h2>
     <div class="space-y-4" data-project-accordion>
       {
-        sortedProjects.map((project) => {
+        projectData.map((project) => {
           const trans = project.translations[locale];
           return (
             <ProjectCard

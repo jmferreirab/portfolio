@@ -5,28 +5,18 @@ export const experienceData: Experience[] = [
     company: 'Teleperformance',
     startDate: new Date('2021-03-01'),
     endDate: new Date('2026-08-01'),
-    technologies: [
-      'Python',
-      'JavaScript',
-      'Django',
-      'SQL Server',
-      'Microsoft Graph',
-      'Entra ID',
-      'SSIS',
-      'Azure AI',
-      'C#',
-    ],
+    technologies: ['Python', 'JavaScript', 'Django', 'SQL Server', 'Microsoft Graph', 'Entra ID', 'SSIS', 'Azure AI', 'C#'],
     translations: {
       en: {
         role: 'Lead Software Developer',
         employmentType: 'Full-time',
-        location: "Bogota, Colombia (Remote)",
+        location: 'Bogota, Colombia (Remote)',
         summary: 'Led the development and operation of a distributed system that orchestrated 2000+ automation flows for 5 years, while taking ownership of technical direction, change management, and system security.',
       },
       es: {
         role: 'Desarrollador de Software Lead',
         employmentType: 'Tiempo completo',
-        location: "Bogotá, Colombia (Remoto)",
+        location: 'Bogotá, Colombia (Remoto)',
         summary: 'Lideré el desarrollo y la operación de un sistema distribuido que orquestaba 2000+ flujos de automatización por 5 años, asumiendo también la dirección técnica, gestión de cambios, y seguridad del sistema.',
       },
     },
@@ -35,15 +25,7 @@ export const experienceData: Experience[] = [
     company: 'Teleperformance',
     startDate: new Date('2019-11-01'),
     endDate: new Date('2021-02-28'),
-    
-    technologies: [
-      'SQL Server',
-      'SSIS',
-      'Power BI',
-      'Python',
-      'Excel',
-      'VBA',
-    ],
+    technologies: ['SQL Server', 'SSIS', 'Power BI', 'Python', 'Excel', 'VBA'],
     translations: {
       en: {
         role: 'Data Analyst',
@@ -63,26 +45,18 @@ export const experienceData: Experience[] = [
 
 export const projectData: Project[] = [
   {
-    technologies: [
-      'Python',
-      'Django',
-      'JavaScript',
-      'SQL Server',
-      'Microsoft Graph',
-      'Entra ID',
-      'Distributed Systems',
-    ],
+    technologies: ['Python', 'Django', 'JavaScript', 'SQL Server', 'Microsoft Graph', 'Entra ID', 'Distributed Systems'],
     featured: true,
     translations: {
       en: {
-        title: 'Distributed orchestration platform',
+        title: 'TARS — Distributed orchestration platform',
         summary: 'An orchestration platform managing 2000+ enterprise ETL pipelines',
         problem: 'Enterprise needed to orchestrate and monitor thousands of ETL pipelines across multiple VMs.',
         solution: 'Built a distributed orchestration platform that provides scheduling customization, monitoring, alerting, secret management, and integrations for dozens of data providers.',
         result: 'Successfully orchestrated 2000+ pipelines for 5+ years with 85%+ uptime, drastically reducing manual ETL workflows and setting an standard for automation efforts in the company.',
       },
       es: {
-        title: 'Plataforma distribuida de orquestación',
+        title: 'TARS — Plataforma distribuida de orquestación',
         summary: 'Una plataforma de orquestación que gestiona más de 2000 pipelines de ETL',
         problem: 'La empresa necesitaba orquestar y monitorear miles de pipelines de ETL distribuidos en múltiples VMs.',
         solution: 'Construí una plataforma distribuida de orquestación que ofrece personalización de horarios, monitoreo, alertas, gestión de secretos e integraciones con docenas de proveedores de datos.',
@@ -91,12 +65,7 @@ export const projectData: Project[] = [
     },
   },
   {
-    technologies: [
-      'Python',
-      'SSIS',
-      'SQL Server',
-      'Power BI',
-    ],
+    technologies: ['Python', 'SSIS', 'SQL Server', 'Power BI'],
     featured: true,
     translations: {
       en: {
@@ -112,6 +81,24 @@ export const projectData: Project[] = [
         problem: 'La generación manual de reportes de KPI consumía mucho tiempo y era propensa a errores. Las partes interesadas esperaban estos reportes de manera regular, y el proceso manual no era sostenible.',
         solution: 'Construí un sistema de reportes utilizando Python y SSIS que extrae datos de múltiples fuentes, realiza agregaciones y transformaciones, y automaticamente envia reportes formateados por correo electrónico.',
         result: 'Automaticé 6 proyectos de reportes de KPI a nivel de empresa, asegurando la entrega de reportes precisos a tiempo. Cada proyecto genero ahorros de más de 40 horas mensuales de trabajo.',
+      },
+    },
+  },
+  {
+    technologies: ['Astro', 'TypeScript', 'IndexedDB', 'Service Workers', 'File System Access API', 'Vitest', 'Playwright'],
+    featured: true,
+    translations: {
+      en: {
+        title: 'Media Explorer — Browser-based media library',
+        summary: 'A browser-based media library with playback, profiles, and usage statistics',
+        problem: 'Browsing local media and tracking usage statistics usually requires deploying a full media server (like Plex or Jellyfin), introducing complex setup, hosting costs, a wide attack surface, and privacy risks.',
+        solution: 'An offline-capable web application that runs entirely client-side. It lets users browse locally stored media, automatically reconciles file changes, and view engagement analytics. Your data and files stay on your device at all times.',
+      },
+      es: {
+        title: 'Media Explorer — Biblioteca multimedia',
+        summary: 'Una biblioteca multimedia en el navegador con reproducción, perfiles y estadísticas de uso',
+        problem: 'Ver archivos multimedia locales y estadísticas de uso suele requerir desplegar un servidor multimedia (como Plex o Jellyfin), lo que implica una configuración compleja, costos de alojamiento, una amplia superficie de ataque y riesgos de privacidad.',
+        solution: 'Una aplicación web que funciona sin conexión y se ejecuta completamente en el lado del cliente. Permite explorar archivos multimedia almacenados localmente, sincroniza automáticamente los cambios en los archivos y ver métricas de uso. Tus datos y archivos permanecen siempre en tu dispositivo.',
       },
     },
   },
