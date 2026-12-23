@@ -39,5 +39,10 @@ test.describe('Home Page', () => {
 
     await carousel.getByRole('button', { name: 'Go to project 3' }).click();
     await expect(cards.nth(2)).toHaveAttribute('data-position', 'active');
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(cards.nth(2)).toBeVisible();
+    await expect(cards.nth(0)).toBeHidden();
+    await expect(cards.nth(1)).toBeHidden();
   });
 });
