@@ -45,6 +45,7 @@ export const experienceData: Experience[] = [
 
 export const projectData: Project[] = [
   {
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
     technologies: ['Python', 'Django', 'JavaScript', 'SQL Server', 'Microsoft Graph', 'Entra ID', 'Distributed Systems'],
     featured: true,
     translations: {
@@ -65,6 +66,7 @@ export const projectData: Project[] = [
     },
   },
   {
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
     technologies: ['Python', 'SSIS', 'SQL Server', 'Power BI'],
     featured: true,
     translations: {
@@ -85,6 +87,7 @@ export const projectData: Project[] = [
     },
   },
   {
+    image: 'https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=1200&q=80',
     technologies: ['Astro', 'TypeScript', 'IndexedDB', 'Service Workers', 'File System Access API', 'Vitest', 'Playwright'],
     featured: true,
     translations: {

@@ -14,6 +14,7 @@ export interface Experience {
 }
 
 export interface Project {
+  image: string;
   technologies: string[];
   repository?: string;
   demo?: string;

@@ -3,6 +3,7 @@ import { useTranslations, type Locale } from '../i18n/ui';
 
 interface Props {
   title: string;
+  image: string;
   problem: string;
   solution: string;
   result?: string;
@@ -11,8 +12,16 @@ interface Props {
   demo?: string;
 }
 
-const { title, problem, solution, result, technologies, repository, demo } =
-  Astro.props;
+const {
+  title,
+  image,
+  problem,
+  solution,
+  result,
+  technologies,
+  repository,
+  demo,
+} = Astro.props;
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const t = useTranslations(locale);
 ---
@@ -61,8 +70,15 @@ const t = useTranslations(locale);
   </button>
 
   <div data-project-panel class="accordion-panel is-closed">
-    <div class="project-panel overflow-hidden shadow-sm md:px-6">
-      <div class="px-5 pt-5 pb-6 md:px-0">
+    <div class="project-panel overflow-hidden shadow-sm">
+      <div class="px-5 pt-0 pb-6 md:px-6">
+        <img
+          src={image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="mb-2 block aspect-video max-h-75 w-full object-cover"
+        />
         <div class="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
           <div>
             <h4 class="mb-2 font-semibold text-gray-900 dark:text-gray-100">
