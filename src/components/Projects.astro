@@ -6,76 +6,245 @@ import ProjectCard from './ProjectCard.astro';
 
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const t = useTranslations(locale);
-
 ---
 
 <section
   id={SECTION_IDS.projects}
   class="border-t border-gray-200 bg-gray-50 py-16 md:py-24 dark:border-gray-800 dark:bg-gray-900"
 >
-  <div class="mx-auto max-w-3xl px-6">
-    <h2
-      class="mb-12 text-3xl font-bold text-gray-900 md:text-4xl dark:text-gray-100"
-    >
+  <div class="mx-auto max-w-6xl px-6">
+    <h2 class="mb-10 text-3xl font-bold text-gray-900 md:mb-12 md:text-4xl dark:text-gray-100">
       {t.projects.title}
     </h2>
-    <div class="space-y-4" data-project-accordion>
-      {
-        projectData.map((project) => {
-          const trans = project.translations[locale];
-          return (
-            <ProjectCard
-              title={trans.title}
-              problem={trans.problem}
-              solution={trans.solution}
-              result={trans.result}
-              technologies={project.technologies}
-              repository={project.repository}
-              demo={project.demo}
-            />
-          );
-        })
-      }
+
+    <div
+      class="project-carousel"
+      data-project-carousel
+      role="region"
+      aria-roledescription={t.projects.carousel}
+      aria-label={t.projects.title}
+      tabindex="0"
+    >
+      <div class="project-carousel__stage" data-project-stage>
+        {
+          projectData.map((project, index) => {
+            const trans = project.translations[locale];
+            return (
+              <ProjectCard
+                index={index}
+                total={projectData.length}
+                title={trans.title}
+                summary={trans.summary}
+                problem={trans.problem}
+                solution={trans.solution}
+                result={trans.result}
+                technologies={project.technologies}
+                repository={project.repository}
+                demo={project.demo}
+              />
+            );
+          })
+        }
+      </div>
+
+      <div class="mt-7 flex items-center justify-center gap-3">
+        <button
+          type="button"
+          class="project-carousel__arrow"
+          data-project-previous
+          aria-label={t.projects.previous}
+          disabled
+        >
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="m12.5 4.5-5.5 5.5 5.5 5.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div class="flex items-center gap-2" role="group" aria-label={t.projects.chooseProject}>
+          {
+            projectData.map((project, index) => (
+              <button
+                type="button"
+                class="project-carousel__progress"
+                data-project-go={index}
+                aria-label={t.projects.goToProject.replace('{number}', String(index + 1))}
+                aria-current={index === 0 ? 'true' : undefined}
+              />
+            ))
+          }
+        </div>
+
+        <button
+          type="button"
+          class="project-carousel__arrow"
+          data-project-next
+          aria-label={t.projects.next}
+          disabled={projectData.length < 2}
+        >
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="m7.5 4.5 5.5 5.5-5.5 5.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <p class="sr-only" data-project-announcement aria-live="polite"></p>
     </div>
   </div>
 </section>
 
 <script>
-  const accordionItems = document.querySelectorAll(
-    '[data-project-accordion-item]'
-  );
+  const carousels = document.querySelectorAll<HTMLElement>('[data-project-carousel]');
 
-  accordionItems.forEach((item) => {
-    const trigger = item.querySelector('[data-project-trigger]');
-    const panel = item.querySelector('[data-project-panel]');
-    const icon = item.querySelector('[data-project-icon]');
+  carousels.forEach((carousel) => {
+    const cards = Array.from(carousel.querySelectorAll<HTMLElement>('[data-project-card]'));
+    const progress = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-project-go]'));
+    const previous = carousel.querySelector<HTMLButtonElement>('[data-project-previous]');
+    const next = carousel.querySelector<HTMLButtonElement>('[data-project-next]');
+    const announcement = carousel.querySelector<HTMLElement>('[data-project-announcement]');
+    const stage = carousel.querySelector<HTMLElement>('[data-project-stage]');
+    let activeIndex = 0;
+    let pointerStart: number | null = null;
 
-    const setState = (isOpen: boolean) => {
-      item.classList.toggle('is-open', isOpen);
-      item.setAttribute('data-open', String(isOpen));
-      trigger?.setAttribute('aria-expanded', String(isOpen));
-      panel?.classList.toggle('is-open', isOpen);
-      panel?.classList.toggle('is-closed', !isOpen);
-      icon?.classList.toggle('rotate-180', isOpen);
-    };
+    if (cards.length === 0) return;
 
-    trigger?.addEventListener('click', () => {
-      const shouldOpen = item.getAttribute('data-open') !== 'true';
+    const render = () => {
+      cards.forEach((card, index) => {
+        const offset = (index - activeIndex + cards.length) % cards.length;
+        const position =
+          offset === 0
+            ? 'active'
+            : offset === 1
+              ? 'next'
+              : offset === cards.length - 1
+                ? 'previous'
+                : 'hidden';
 
-      accordionItems.forEach((otherItem) => {
-        const otherTrigger = otherItem.querySelector('[data-project-trigger]');
-        const otherPanel = otherItem.querySelector('[data-project-panel]');
-        const otherIcon = otherItem.querySelector('[data-project-icon]');
-
-        otherItem.classList.remove('is-open');
-        otherItem.setAttribute('data-open', 'false');
-        otherTrigger?.setAttribute('aria-expanded', 'false');
-        otherPanel?.classList.remove('is-open');
-        otherPanel?.classList.add('is-closed');
-        otherIcon?.classList.remove('rotate-180');
+        card.dataset.position = position;
+        card.setAttribute('aria-hidden', String(position !== 'active'));
+        card.inert = position !== 'active';
       });
 
-      setState(shouldOpen);
+      progress.forEach((button, index) => {
+        button.setAttribute('aria-current', String(index === activeIndex));
+      });
+
+      if (previous) previous.disabled = cards.length < 2;
+      if (next) next.disabled = cards.length < 2;
+
+      const title = cards[activeIndex].querySelector('h3')?.textContent?.trim() ?? '';
+      if (announcement) {
+        announcement.textContent = `${activeIndex + 1} of ${cards.length}: ${title}`;
+      }
+    };
+
+    const goTo = (index: number) => {
+      activeIndex = (index + cards.length) % cards.length;
+      render();
+    };
+
+    previous?.addEventListener('click', () => goTo(activeIndex - 1));
+    next?.addEventListener('click', () => goTo(activeIndex + 1));
+    progress.forEach((button, index) => {
+      button.addEventListener('click', () => goTo(index));
     });
+
+    carousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goTo(activeIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(activeIndex + 1);
+      }
+    });
+
+    stage?.addEventListener('pointerdown', (event) => {
+      pointerStart = event.clientX;
+    });
+    stage?.addEventListener('pointerup', (event) => {
+      if (pointerStart === null) return;
+      const distance = event.clientX - pointerStart;
+      pointerStart = null;
+      if (Math.abs(distance) < 45) return;
+      goTo(activeIndex + (distance < 0 ? 1 : -1));
+    });
+    stage?.addEventListener('pointercancel', () => {
+      pointerStart = null;
+    });
+
+    render();
   });
 </script>
+
+<style>
+  .project-carousel__stage {
+    position: relative;
+    min-height: 38rem;
+    isolation: isolate;
+    touch-action: pan-y;
+  }
+
+  .project-carousel__arrow {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid rgb(209 213 219);
+    border-radius: 9999px;
+    color: rgb(37 99 235);
+    background: white;
+    transition: background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+  }
+
+  .project-carousel__arrow svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .project-carousel__arrow:hover:not(:disabled) {
+    border-color: rgb(59 130 246);
+    background: rgb(239 246 255);
+  }
+
+  .project-carousel__arrow:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+
+  .project-carousel__progress {
+    width: 1.65rem;
+    height: 0.4rem;
+    border-radius: 9999px;
+    background: rgb(209 213 219);
+    transition: width 220ms ease, background-color 220ms ease;
+  }
+
+  .project-carousel__progress[aria-current='true'] {
+    width: 2.5rem;
+    background: #3b82f6;
+  }
+
+  @media (min-width: 768px) {
+    .project-carousel__stage {
+      min-height: 37rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .project-carousel__stage {
+      min-height: 39rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .project-carousel__stage {
+      min-height: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-carousel__arrow,
+    .project-carousel__progress {
+      transition: none;
+    }
+  }
+</style>
