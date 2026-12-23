@@ -2,7 +2,10 @@
 import { useTranslations, type Locale } from '../i18n/ui';
 
 interface Props {
+  index: number;
+  total: number;
   title: string;
+  summary: string;
   problem: string;
   solution: string;
   result?: string;
@@ -11,144 +14,271 @@ interface Props {
   demo?: string;
 }
 
-const { title, problem, solution, result, technologies, repository, demo } =
+const { index, total, title, summary, problem, solution, result, technologies, repository, demo } =
   Astro.props;
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const t = useTranslations(locale);
 ---
 
 <article
-  data-project-accordion-item
-  data-open="false"
-  class="project-accordion group flex flex-col gap-3"
+  class="project-card"
+  data-project-card
+  data-position="hidden"
+  aria-label={`${index + 1} of ${total}: ${title}`}
 >
-  <!-- prettier-ignore -->
-  <button
-    type="button"
-    data-project-trigger
-    aria-expanded="false"
-    class="project-trigger 
-    flex w-full items-center justify-between
-    border-b-2 border-gray-200 bg-inherit
-    px-5 py-5 text-left 
-    group-[.is-open]:border-blue-200 md:px-6 
-    dark:border-gray-800 dark:bg-inherit dark:group-[.is-open]:border-blue-500/60 dark:hover:border-blue-500/60"
-  >
-    <div class="min-w-0 ">
-      <h3
-        class="text-lg font-bold text-gray-900 transition-colors duration-200 group-hover:text-blue-700 md:text-xl dark:text-gray-100 dark:group-hover:text-blue-300"
-      >
-        {title}
-      </h3>
+  <div class="project-card__image" aria-hidden="true">
+    <span class="project-card__image-mark">{String(index + 1).padStart(2, '0')}</span>
+    <span class="project-card__image-caption">{title}</span>
+    <svg viewBox="0 0 160 100" fill="none">
+      <rect x="22" y="17" width="116" height="66" rx="8" />
+      <path d="M22 34h116M42 17v66M42 52h96" />
+      <circle cx="31" cy="26" r="2" />
+      <circle cx="37" cy="26" r="2" />
+      <path d="m62 65 14-15 12 10 12-17 20 22" />
+    </svg>
+  </div>
+
+  <div class="project-card__body">
+    <div class="mb-3 flex items-center justify-between gap-3">
+      <span class="text-xs font-semibold tracking-wide text-gray-500 dark:text-gray-400">
+        {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+      </span>
+      <span class="project-card__featured">{t.projects.featured}</span>
     </div>
 
-    <span class="flex h-10 w-10 shrink-0 items-center justify-center">
-      <svg
-        data-project-icon
-        aria-hidden="true"
-        viewBox="0 0 20 20"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        class="h-5 w-5 transition-transform duration-300 ease-out"
-      >
-        <path
-          d="M5 7.5L10 12.5L15 7.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"></path>
-      </svg>
-    </span>
-  </button>
+    <h3 class="mb-3 text-xl font-bold text-gray-900 md:text-2xl dark:text-gray-100">
+      {title}
+    </h3>
 
-  <div data-project-panel class="accordion-panel is-closed">
-    <div class="project-panel overflow-hidden shadow-sm md:px-6">
-      <div class="px-5 pt-5 pb-6 md:px-0">
-        <div class="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div>
-            <h4 class="mb-2 font-semibold text-gray-900 dark:text-gray-100">
-              {t.projects.problem}
-            </h4>
-            <p class="leading-relaxed text-gray-700 dark:text-gray-300">
-              {problem}
-            </p>
-          </div>
-          <div>
-            <h4 class="mb-2 font-semibold text-gray-900 dark:text-gray-100">
-              {t.projects.solution}
-            </h4>
-            <p class="leading-relaxed text-gray-700 dark:text-gray-300">
-              {solution}
-            </p>
-          </div>
+    <p class="project-card__summary mb-6 leading-relaxed text-gray-700 dark:text-gray-300">
+      {summary}
+    </p>
+
+    <div class="project-card__details">
+      <div class="mb-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div>
+          <h4 class="mb-2 font-semibold text-gray-900 dark:text-gray-100">{t.projects.problem}</h4>
+          <p class="leading-relaxed text-gray-700 dark:text-gray-300">{problem}</p>
         </div>
-
-        {
-          result && (
-            <div class="mb-6">
-              <h4 class="mb-2 font-semibold text-gray-900 dark:text-gray-100">
-                {t.projects.result}
-              </h4>
-              <p class="leading-relaxed text-gray-700 dark:text-gray-300">
-                {result}
-              </p>
-            </div>
-          )
-        }
-
-        <div class="mb-4 flex flex-wrap gap-2">
-          {
-            technologies.map((tech) => (
-              <span class="inline-flex rounded bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-                {tech}
-              </span>
-            ))
-          }
+        <div>
+          <h4 class="mb-2 font-semibold text-gray-900 dark:text-gray-100">{t.projects.solution}</h4>
+          <p class="leading-relaxed text-gray-700 dark:text-gray-300">{solution}</p>
         </div>
-
-        {
-          (repository || demo) && (
-            <div class="flex flex-wrap gap-4 border-t border-gray-200 pt-4 dark:border-gray-800">
-              {repository && (
-                <a
-                  href={repository}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
-                >
-                  Repository →
-                </a>
-              )}
-              {demo && (
-                <a
-                  href={demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
-                >
-                  Demo →
-                </a>
-              )}
-            </div>
-          )
-        }
       </div>
+
+      {
+        result && (
+          <div class="mb-6">
+            <h4 class="mb-2 font-semibold text-gray-900 dark:text-gray-100">{t.projects.result}</h4>
+            <p class="leading-relaxed text-gray-700 dark:text-gray-300">{result}</p>
+          </div>
+        )
+      }
     </div>
+
+    <div class="mb-5 flex flex-wrap gap-2">
+      {
+        technologies.map((tech) => (
+          <span class="inline-flex rounded bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+            {tech}
+          </span>
+        ))
+      }
+    </div>
+
+    {
+      (repository || demo) && (
+        <div class="flex flex-wrap gap-4 border-t border-gray-200 pt-4 dark:border-gray-800">
+          {repository && (
+            <a href={repository} target="_blank" rel="noopener noreferrer" class="font-medium text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300">
+              {t.projects.repository} →
+            </a>
+          )}
+          {demo && (
+            <a href={demo} target="_blank" rel="noopener noreferrer" class="font-medium text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300">
+              {t.projects.demo} →
+            </a>
+          )}
+        </div>
+      )
+    }
   </div>
 </article>
 
 <style>
-  .accordion-panel {
+  .project-card {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 78%;
     overflow: hidden;
-    max-height: 0;
+    border: 1px solid rgb(229 231 235);
+    border-radius: 1rem;
+    background: white;
+    box-shadow: 0 8px 24px rgb(15 23 42 / 8%);
     opacity: 0;
-    transform: translateY(-0.5rem);
-    transition: all 0.3s cubic-bezier(0, 0, 0.3, 1) !important;
+    pointer-events: none;
+    transform: translateX(-50%) scale(0.94);
+    transition: transform 420ms cubic-bezier(0.2, 0.75, 0.25, 1), opacity 300ms ease, box-shadow 420ms ease;
   }
 
-  .accordion-panel.is-open {
-    max-height: 2000px;
+  .dark .project-card {
+    border-color: rgb(55 65 81);
+    background: rgb(17 24 39);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
+  }
+
+  .project-card[data-position='active'] {
+    z-index: 3;
     opacity: 1;
-    transform: translateY(0);
-    transition: all 0.3s cubic-bezier(0.7, 0, 0.3, 1) !important;
+    pointer-events: auto;
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 18px 45px rgb(15 23 42 / 13%);
+  }
+
+  .project-card[data-position='previous'] {
+    z-index: 1;
+    opacity: 0.78;
+    transform: translateX(-110%) scale(0.88);
+  }
+
+  .project-card[data-position='next'] {
+    z-index: 1;
+    opacity: 0.78;
+    transform: translateX(10%) scale(0.88);
+  }
+
+  .project-card__image {
+    position: relative;
+    display: flex;
+    min-height: 10rem;
+    align-items: flex-end;
+    overflow: hidden;
+    padding: 1.25rem;
+    color: rgb(219 234 254);
+    background:
+      radial-gradient(ellipse at 75% 25%, rgb(59 130 246 / 38%), transparent 45%),
+      linear-gradient(135deg, #111827, #1e3a8a 65%, #172554);
+  }
+
+  .project-card__image svg {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    width: min(42%, 15rem);
+    transform: translateY(-50%);
+    stroke: rgb(147 197 253 / 58%);
+    stroke-width: 1.4;
+  }
+
+  .project-card__image-mark {
+    position: absolute;
+    top: 1rem;
+    left: 1.25rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgb(191 219 254 / 75%);
+  }
+
+  .project-card__image-caption {
+    position: relative;
+    z-index: 1;
+    max-width: 65%;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: white;
+  }
+
+  .project-card__body {
+    padding: 1.25rem;
+  }
+
+  .project-card__featured {
+    display: none;
+    border-radius: 9999px;
+    background: rgb(239 246 255);
+    padding: 0.25rem 0.6rem;
+    color: rgb(29 78 216);
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  .project-card__details {
+    display: none;
+  }
+
+  .project-card[data-position='active'] .project-card__details,
+  .project-card[data-position='active'] .project-card__featured {
+    display: block;
+  }
+
+  .project-card[data-position='active'] .project-card__image {
+    min-height: 12rem;
+  }
+
+  .project-card[data-position='previous'] .project-card__summary,
+  .project-card[data-position='next'] .project-card__summary {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .project-card[data-position='previous'] .project-card__body,
+  .project-card[data-position='next'] .project-card__body {
+    padding: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .project-card__image {
+      min-height: 12rem;
+      padding: 1.5rem;
+    }
+
+    .project-card[data-position='active'] .project-card__image {
+      min-height: 14rem;
+    }
+
+    .project-card__body {
+      padding: 1.75rem 2rem 2rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .project-card {
+      position: relative;
+      top: auto;
+      left: auto;
+      display: none;
+      width: 100%;
+      transform: none;
+    }
+
+    .project-card[data-position='active'] {
+      display: block;
+      transform: none;
+    }
+
+    .project-card[data-position='previous'],
+    .project-card[data-position='next'] {
+      display: none;
+    }
+
+    .project-card__image,
+    .project-card[data-position='active'] .project-card__image {
+      min-height: 10rem;
+    }
+
+    .project-card__body {
+      padding: 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card {
+      transition: none;
+    }
   }
 </style>
