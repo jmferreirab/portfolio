@@ -4,5 +4,13 @@
   "singleQuote": true,
   "printWidth": 80,
   "plugins": ["prettier-plugin-astro", "prettier-plugin-tailwindcss"],
-  "tailwindStylesheet": "./src/styles/global.css"
+  "tailwindStylesheet": "./src/styles/global.css",
+  "overrides": [
+    {
+      "files": ["src/data/**", "src/i18n/**"],
+      "options": {
+        "printWidth": 9999
+      }
+    }
+  ]
 }
