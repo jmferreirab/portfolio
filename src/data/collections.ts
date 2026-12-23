@@ -20,14 +20,16 @@ export const experienceData: Experience[] = [
       en: {
         role: 'Lead Software Developer',
         employmentType: 'Full-time',
-        location: "Bogota, Colombia (Remote)",
-        summary: 'Led the development and operation of a distributed system that orchestrated 2000+ automation flows for 5 years, while taking ownership of technical direction, change management, and system security.',
+        location: 'Bogota, Colombia (Remote)',
+        summary:
+          'Led the development and operation of a distributed system that orchestrated 2000+ automation flows for 5 years, while taking ownership of technical direction, change management, and system security.',
       },
       es: {
         role: 'Desarrollador de Software Lead',
         employmentType: 'Tiempo completo',
-        location: "Bogotá, Colombia (Remoto)",
-        summary: 'Lideré el desarrollo y la operación de un sistema distribuido que orquestaba 2000+ flujos de automatización por 5 años, asumiendo también la dirección técnica, gestión de cambios, y seguridad del sistema.',
+        location: 'Bogotá, Colombia (Remoto)',
+        summary:
+          'Lideré el desarrollo y la operación de un sistema distribuido que orquestaba 2000+ flujos de automatización por 5 años, asumiendo también la dirección técnica, gestión de cambios, y seguridad del sistema.',
       },
     },
   },
@@ -35,27 +37,22 @@ export const experienceData: Experience[] = [
     company: 'Teleperformance',
     startDate: new Date('2019-11-01'),
     endDate: new Date('2021-02-28'),
-    
-    technologies: [
-      'SQL Server',
-      'SSIS',
-      'Power BI',
-      'Python',
-      'Excel',
-      'VBA',
-    ],
+
+    technologies: ['SQL Server', 'SSIS', 'Power BI', 'Python', 'Excel', 'VBA'],
     translations: {
       en: {
         role: 'Data Analyst',
         employmentType: 'Full-time',
         location: 'Bogota, Colombia',
-        summary: 'Built data, reporting, and automation solutions that leverage software development and analytics to drastically reduce human error in repetitive workflows.',
+        summary:
+          'Built data, reporting, and automation solutions that leverage software development and analytics to drastically reduce human error in repetitive workflows.',
       },
       es: {
         role: 'Analista de Datos',
         employmentType: 'Tiempo completo',
         location: 'Bogotá, Colombia',
-        summary: 'Desarrollé soluciones de datos, reportería y automatización que combinaron el desarrollo de software y la analítica para reducir drásticamente el error humano en flujos de trabajo repetitivos.',
+        summary:
+          'Desarrollé soluciones de datos, reportería y automatización que combinaron el desarrollo de software y la analítica para reducir drásticamente el error humano en flujos de trabajo repetitivos.',
       },
     },
   },
