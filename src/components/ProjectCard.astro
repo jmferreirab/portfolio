@@ -23,7 +23,9 @@ const t = useTranslations(locale);
 <article
   class="project-card"
   data-project-card
-  data-position="hidden"
+  data-position={index === 0 ? 'active' : 'hidden'}
+  aria-hidden={index === 0 ? undefined : 'true'}
+  inert={index !== 0}
   aria-label={`${index + 1} of ${total}: ${title}`}
 >
   <div class="project-card__image" aria-hidden="true">
@@ -43,7 +45,6 @@ const t = useTranslations(locale);
       <span class="text-xs font-semibold tracking-wide text-gray-500 dark:text-gray-400">
         {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
       </span>
-      <span class="project-card__featured">{t.projects.featured}</span>
     </div>
 
     <h3 class="mb-3 text-xl font-bold text-gray-900 md:text-2xl dark:text-gray-100">
@@ -195,23 +196,16 @@ const t = useTranslations(locale);
     padding: 1.25rem;
   }
 
-  .project-card__featured {
-    display: none;
-    border-radius: 9999px;
-    background: rgb(239 246 255);
-    padding: 0.25rem 0.6rem;
-    color: rgb(29 78 216);
-    font-size: 0.7rem;
-    font-weight: 600;
-  }
-
   .project-card__details {
     display: none;
   }
 
-  .project-card[data-position='active'] .project-card__details,
-  .project-card[data-position='active'] .project-card__featured {
+  .project-card[data-position='active'] .project-card__details {
     display: block;
+  }
+
+  .project-card[data-position='active'] .project-card__summary {
+    display: none;
   }
 
   .project-card[data-position='active'] .project-card__image {
