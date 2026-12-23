@@ -44,7 +44,6 @@ export const ui = {
       next: 'Next project',
       chooseProject: 'Choose a project',
       goToProject: 'Go to project {number}',
-      featured: 'Featured project',
     },
     skills: {
       title: 'Technical Skills',
@@ -120,7 +119,6 @@ export const ui = {
       next: 'Proyecto siguiente',
       chooseProject: 'Elegir un proyecto',
       goToProject: 'Ir al proyecto {number}',
-      featured: 'Proyecto destacado',
     },
     skills: {
       title: 'Habilidades técnicas',
