@@ -30,7 +30,6 @@ const t = useTranslations(locale);
 >
   <div class="project-card__image" aria-hidden="true">
     <span class="project-card__image-mark">{String(index + 1).padStart(2, '0')}</span>
-    <span class="project-card__image-caption">{title}</span>
     <svg viewBox="0 0 160 100" fill="none">
       <rect x="22" y="17" width="116" height="66" rx="8" />
       <path d="M22 34h116M42 17v66M42 52h96" />
@@ -182,15 +181,6 @@ const t = useTranslations(locale);
     color: rgb(191 219 254 / 75%);
   }
 
-  .project-card__image-caption {
-    position: relative;
-    z-index: 1;
-    max-width: 65%;
-    font-size: clamp(1rem, 2vw, 1.4rem);
-    font-weight: 700;
-    line-height: 1.2;
-    color: white;
-  }
 
   .project-card__body {
     padding: 1.25rem;
