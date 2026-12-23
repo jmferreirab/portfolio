@@ -75,14 +75,14 @@ export const projectData: Project[] = [
         featured: true,
         translations: {
           en: {
-            title: 'Distributed orchestration platform (TARS)',
+            title: 'Distributed orchestration platform — TARS',
             summary: 'An orchestration platform managing 2000+ enterprise ETL pipelines',
             problem: 'Enterprise needed to orchestrate and monitor thousands of ETL pipelines across multiple VMs.',
             solution: 'Built a distributed orchestration platform that provides scheduling customization, monitoring, alerting, secret management, and integrations for dozens of data providers.',
             result: 'Successfully orchestrated 2000+ pipelines for 5+ years with 85%+ uptime, drastically reducing manual ETL workflows and setting an standard for automation efforts in the company.',
           },
           es: {
-            title: 'Plataforma distribuida de orquestación',
+            title: 'Plataforma distribuida de orquestación — TARS',
             summary: 'Una plataforma de orquestación que gestiona más de 2000 pipelines de ETL',
             problem: 'La empresa necesitaba orquestar y monitorear miles de pipelines de ETL distribuidos en múltiples VMs.',
             solution: 'Construí una plataforma distribuida de orquestación que ofrece personalización de horarios, monitoreo, alertas, gestión de secretos e integraciones con docenas de proveedores de datos.',
@@ -128,18 +128,16 @@ export const projectData: Project[] = [
         featured: true,
         translations: {
           en: {
-            title: 'Browser-based media library (Media Explorer)',
+            title: 'Browser-based media library — Media Explorer',
             summary: 'A browser-based media library with playback, profiles, and viewing statistics',
-            problem: 'Provide local media browsing, playback, viewing history, and per-profile statistics without requiring a self-hosted media server or uploading personal media.',
-            solution: 'Built a browser-based application that indexes user-selected folders, plays media, tracks viewing sessions, and persists library metadata and history in IndexedDB. It also includes separate profiles, a service-worker-backed offline application shell, and a sample library.',
-            result: 'Media files stay in their original folders while application data remains in browser storage. Offline behavior accounts for browser storage limits and the permissions required to access selected folders. The project includes unit tests, Playwright end-to-end coverage, and production/offline build checks.',
+            problem: 'Browsing local media and tracking viewing statistics usually requires deploying a full media server (like Plex or Jellyfin), introducing complex setup, hosting costs, and a wide attack surface for an otherwise simple need.',
+            solution: 'A privacy-focused, offline-capable web application that runs entirely client-side at zero hosting cost on Vercel. It lets users browse locally stored media, reconciles file changes, and shows engagement analytics in the browser. Data is persisted in IndexedDB, with desktop and mobile support plus full data import and export to preserve preferences and analytics across devices.',
           },
           es: {
-            title: 'Biblioteca multimedia con soporte sin conexión',
+            title: 'Biblioteca multimedia en el navegador — Media Explorer',
             summary: 'Una biblioteca multimedia en el navegador con reproducción, perfiles y estadísticas de visualización',
-            problem: 'Ofrecer navegación de archivos multimedia locales, reproducción, historial y estadísticas por perfil sin requerir un servidor multimedia propio ni subir archivos personales.',
-            solution: 'Construí una aplicación web que indexa carpetas seleccionadas por el usuario, reproduce archivos, registra sesiones de visualización y persiste los metadatos de la biblioteca y el historial en IndexedDB. También incluye perfiles separados, una interfaz disponible sin conexión mediante service worker y una biblioteca de muestra.',
-            result: 'Los archivos multimedia permanecen en sus carpetas originales y los datos de la aplicación se guardan en el almacenamiento del navegador. El funcionamiento sin conexión contempla los límites de almacenamiento del navegador y los permisos necesarios para acceder a las carpetas seleccionadas. El proyecto incluye pruebas unitarias, pruebas end-to-end con Playwright y verificaciones de build y funcionamiento sin conexión.',
+            problem: 'Explorar archivos multimedia locales y consultar estadísticas de visualización suele requerir desplegar un servidor multimedia completo (como Plex o Jellyfin), lo que implica una configuración compleja, costos de alojamiento y una amplia superficie de ataque para una necesidad relativamente sencilla.',
+            solution: 'Una aplicación web enfocada en la privacidad y preparada para funcionar sin conexión, que se ejecuta completamente en el navegador y no tiene costos de alojamiento en Vercel. Permite explorar archivos multimedia locales, detectar y conciliar cambios en los archivos y consultar estadísticas de uso desde el navegador. Los datos se guardan en IndexedDB; ofrece compatibilidad con escritorio y móviles, además de importar y exportar todos los datos para conservar preferencias y estadísticas entre dispositivos.',
           },
         },
       }
