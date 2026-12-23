@@ -20,4 +20,24 @@ test.describe('Home Page', () => {
       page.getByRole('button', { name: 'Switch to dark mode' })
     ).toBeVisible();
   });
+
+  test('should navigate projects with carousel controls', async ({ page }) => {
+    await page.goto('');
+
+    const carousel = page.locator('[data-project-carousel]');
+    const cards = carousel.locator('[data-project-card]');
+    const next = carousel.locator('[data-project-next]');
+    const previous = carousel.locator('[data-project-previous]');
+
+    await expect(cards.nth(0)).toHaveAttribute('data-position', 'active');
+    await expect(cards.nth(1)).toHaveAttribute('data-position', 'next');
+    await next.click();
+    await expect(cards.nth(1)).toHaveAttribute('data-position', 'active');
+    await expect(cards.nth(0)).toHaveAttribute('data-position', 'previous');
+    await previous.click();
+    await expect(cards.nth(0)).toHaveAttribute('data-position', 'active');
+
+    await carousel.getByRole('button', { name: 'Go to project 3' }).click();
+    await expect(cards.nth(2)).toHaveAttribute('data-position', 'active');
+  });
 });
