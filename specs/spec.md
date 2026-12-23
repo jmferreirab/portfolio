@@ -613,11 +613,11 @@ Avoid visually heavy timelines with unnecessary graphics.
 
 ## Project presentation
 
-Projects should use compact cards or vertically separated entries.
+Projects should use a horizontally navigable, layered card carousel. The active card presents the project image, title, summary, problem, solution, optional result, technologies, and available repository/demo links. Adjacent cards remain partially visible behind the active card to signal that more projects are available, but show only a concise preview.
 
-Each project should make the technical problem and solution easy to scan.
+Use compact pill-shaped progress indicators and navigation controls below the card stack rather than placing large arrows outside the carousel. Do not autoplay; allow manual navigation by controls, keyboard, and touch swipe. On mobile, show a single full-width card with the same content and controls below it, without adjacent-card previews.
 
-Do not use large stock imagery or decorative project thumbnails unless a project genuinely requires visual demonstration.
+Use project-specific imagery when available. Until supplied, keep a clearly replaceable visual placeholder rather than introducing stock imagery.
 
 ---
 
