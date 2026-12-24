@@ -14,11 +14,10 @@
   --color-meta: var(--text-meta);
   --color-separator: var(--text-separator);
   --color-disabled: var(--text-disabled);
-  --color-control: var(--text-control);
+  --color-control-label: var(--text-control);
   --color-control-strong: var(--text-control-strong);
   --color-hover: var(--text-hover);
-  --color-subtle: var(--text-subtle);
-  --color-footer: var(--text-footer);
+  --color-footer-muted: var(--text-footer);
   --color-footer-strong: var(--text-footer-strong);
   --color-footer-hover: var(--text-footer-hover);
   --color-accent: var(--accent);
@@ -35,17 +34,9 @@
   --color-accent-selected-text: var(--accent-selected-text);
   --color-accent-overlay: var(--accent-overlay);
   --color-on-accent-overlay: var(--on-accent-overlay);
-  --color-border-subtle: var(--border-subtle);
-  --color-border-strong: var(--border-strong);
-  --color-border-control: var(--border-control);
-  --color-border-footer: var(--border-footer);
-  --color-border-floating: var(--border-floating);
-  --color-border-project-divider: var(--border-project-divider);
-  --color-border-project-rail: var(--border-project-rail);
-  --color-border-overlay-control: var(--border-overlay-control);
   --color-overlay-control-hover: var(--overlay-control-hover);
   --color-overlay-muted: var(--text-overlay-muted);
-  --color-overlay-control: var(--text-overlay-control);
+  --color-overlay-label: var(--text-overlay-control);
   --color-border-accent: var(--accent);
   --color-focus-ring: var(--focus-ring);
   --color-overlay-mobile: var(--overlay-mobile);
@@ -56,6 +47,38 @@
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
     Arial, sans-serif;
   --line-height-relaxed: 1.75;
+}
+
+@utility border-subtle {
+  border-color: var(--border-subtle);
+}
+
+@utility border-strong {
+  border-color: var(--border-strong);
+}
+
+@utility border-control {
+  border-color: var(--border-control);
+}
+
+@utility border-footer {
+  border-color: var(--border-footer);
+}
+
+@utility border-floating {
+  border-color: var(--border-floating);
+}
+
+@utility border-project-divider {
+  border-color: var(--border-project-divider);
+}
+
+@utility border-project-rail {
+  border-color: var(--border-project-rail);
+}
+
+@utility border-overlay-control {
+  border-color: var(--border-overlay-control);
 }
 
 :root {

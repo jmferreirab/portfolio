@@ -11,7 +11,7 @@ interface Props {
 const { repository, demo, locale, overlay = false } = Astro.props;
 const t = useTranslations(locale);
 const linkClass = overlay
-  ? 'flex h-9 w-9 items-center justify-center rounded border border-overlay-control text-overlay-control hover:bg-overlay-control-hover/70'
+  ? 'flex h-9 w-9 items-center justify-center rounded border border-overlay-control text-overlay-label hover:bg-overlay-control-hover/70'
   : 'flex h-9 w-9 items-center justify-center rounded border border-control text-secondary hover:bg-surface-hover';
 const disabledClass = overlay
   ? 'relative flex h-9 w-9 cursor-not-allowed items-center justify-center rounded border border-overlay-control text-overlay-muted opacity-60'
