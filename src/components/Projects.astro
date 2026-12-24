@@ -27,16 +27,16 @@ const t = useTranslations(locale);
       <button
         type="button"
         data-project-view-button="cards"
-        aria-pressed="true"
-        class="rounded-md border border-blue-600 bg-blue-600 px-4 py-2 text-sm font-medium text-white dark:border-blue-500 dark:bg-blue-500"
+        aria-pressed="false"
+        class="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
       >
         {t.projects.cardView}
       </button>
       <button
         type="button"
         data-project-view-button="showcase"
-        aria-pressed="false"
-        class="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+        aria-pressed="true"
+        class="rounded-md border border-blue-600 bg-blue-600 px-4 py-2 text-sm font-medium text-white dark:border-blue-500 dark:bg-blue-500"
       >
         {t.projects.showcaseView}
       </button>
@@ -45,6 +45,7 @@ const t = useTranslations(locale);
     <div
       data-project-view="cards"
       class="grid grid-cols-1 gap-8 xl:grid-cols-2"
+      hidden
     >
       {
         projectData.map((project) => {
@@ -64,7 +65,7 @@ const t = useTranslations(locale);
         })
       }
     </div>
-    <div data-project-view="showcase" hidden>
+    <div data-project-view="showcase">
       <ProjectShowcase projects={projectData} locale={locale} />
     </div>
   </div>

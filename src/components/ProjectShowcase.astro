@@ -397,5 +397,6 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
     );
     window.addEventListener('project-showcase:activate', resumeTimer);
     window.addEventListener('project-showcase:deactivate', pauseTimer);
+    if (!showcase.closest('[hidden]')) resumeTimer();
   }
 </script>
