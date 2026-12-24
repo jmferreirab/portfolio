@@ -119,32 +119,38 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
 
               <div data-project-details hidden>
                 <section class="mb-6">
-                  <h3 class="mb-2 text-sm font-semibold tracking-wide text-blue-300 uppercase">
+                  <h3 class="mb-2 text-sm font-semibold tracking-wide text-blue-700 uppercase dark:text-blue-300">
                     {t.projects.problem}
                   </h3>
-                  <p class="leading-relaxed text-gray-200">{trans.problem}</p>
+                  <p class="leading-relaxed text-gray-700 dark:text-gray-300">
+                    {trans.problem}
+                  </p>
                 </section>
                 <section class="mb-6">
-                  <h3 class="mb-2 text-sm font-semibold tracking-wide text-blue-300 uppercase">
+                  <h3 class="mb-2 text-sm font-semibold tracking-wide text-blue-700 uppercase dark:text-blue-300">
                     {t.projects.solution}
                   </h3>
-                  <p class="leading-relaxed text-gray-200">{trans.solution}</p>
+                  <p class="leading-relaxed text-gray-700 dark:text-gray-300">
+                    {trans.solution}
+                  </p>
                 </section>
                 {trans.result && (
                   <section class="mb-6">
-                    <h3 class="mb-2 text-sm font-semibold tracking-wide text-blue-300 uppercase">
+                    <h3 class="mb-2 text-sm font-semibold tracking-wide text-blue-700 uppercase dark:text-blue-300">
                       {t.projects.result}
                     </h3>
-                    <p class="leading-relaxed text-gray-200">{trans.result}</p>
+                    <p class="leading-relaxed text-gray-700 dark:text-gray-300">
+                      {trans.result}
+                    </p>
                   </section>
                 )}
                 <section class="mb-6">
-                  <h3 class="mb-2 text-sm font-semibold tracking-wide text-blue-300 uppercase">
+                  <h3 class="mb-2 text-sm font-semibold tracking-wide text-blue-700 uppercase dark:text-blue-300">
                     {t.projects.technologies}
                   </h3>
                   <div class="flex flex-wrap gap-2">
                     {project.technologies.map((technology) => (
-                      <span class="rounded-sm border border-gray-500 bg-gray-800/80 px-2 py-1 text-xs font-medium text-gray-200">
+                      <span class="rounded-sm border border-gray-300 bg-gray-50 px-2 py-1 text-xs font-medium text-gray-700 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-300">
                         {technology}
                       </span>
                     ))}
@@ -155,7 +161,6 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
                     repository={project.repository}
                     demo={project.demo}
                     locale={locale}
-                    overlay
                   />
                 </div>
               </div>
@@ -180,18 +185,18 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
     >
     <div
       data-dialog-layout
-      class="mx-auto flex min-h-full max-w-4xl flex-col px-5 md:px-10"
+      class="mx-auto flex min-h-full max-w-4xl flex-col px-6"
     >
       <div
-        class="my-auto flex w-full flex-col items-center gap-5 py-10 md:gap-6 md:py-12"
+        class="my-auto flex w-full flex-col items-center overflow-hidden border border-gray-300 bg-white shadow-[0px_10px_30px_5px_#11213270] dark:border-gray-700 dark:bg-gray-800"
       >
         <img
           data-dialog-image
           src=""
           alt=""
-          class="block max-h-[22vh] w-full max-w-3xl object-cover"
+          class="block max-h-[22vh] w-full object-cover"
         />
-        <div class="w-full max-w-3xl py-2 text-left">
+        <div class="w-full px-5 py-5 text-left md:px-7 md:py-6">
           <h2 data-dialog-title class="mb-7 text-2xl font-bold md:text-3xl">
           </h2>
           <div data-dialog-details></div>
