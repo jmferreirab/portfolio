@@ -28,7 +28,7 @@ const t = useTranslations(locale);
         type="button"
         data-project-view-button="cards"
         aria-pressed="false"
-        class="rounded-md border border-strong px-4 py-2 text-sm font-medium text-secondary hover:bg-surface-hover"
+        class="rounded-md border border-strong px-4 py-2 text-sm font-medium text-secondary hover:bg-surface-control-hover"
       >
         {t.projects.cardView}
       </button>
@@ -36,7 +36,7 @@ const t = useTranslations(locale);
         type="button"
         data-project-view-button="showcase"
         aria-pressed="true"
-        class="rounded-md border border-accent-action bg-accent-action px-4 py-2 text-sm font-medium text-on-accent"
+        class="rounded-md border border-accent-selected bg-accent-selected px-4 py-2 text-sm font-medium text-on-accent-action"
       >
         {t.projects.showcaseView}
       </button>
@@ -96,9 +96,9 @@ const t = useTranslations(locale);
       projectViewButtons.forEach((viewButton) => {
         const isSelected = viewButton === button;
         viewButton.setAttribute('aria-pressed', String(isSelected));
-        viewButton.classList.toggle('border-accent-action', isSelected);
-        viewButton.classList.toggle('bg-accent-action', isSelected);
-        viewButton.classList.toggle('text-on-accent', isSelected);
+        viewButton.classList.toggle('border-accent-selected', isSelected);
+        viewButton.classList.toggle('bg-accent-selected', isSelected);
+        viewButton.classList.toggle('text-on-accent-action', isSelected);
         viewButton.classList.toggle('border-strong', !isSelected);
         viewButton.classList.toggle('text-secondary', !isSelected);
       });

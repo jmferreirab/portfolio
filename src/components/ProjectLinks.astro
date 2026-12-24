@@ -11,13 +11,13 @@ interface Props {
 const { repository, demo, locale, overlay = false } = Astro.props;
 const t = useTranslations(locale);
 const linkClass = overlay
-  ? 'flex h-9 w-9 items-center justify-center rounded border border-strong text-secondary hover:bg-surface-hover/70'
-  : 'flex h-9 w-9 items-center justify-center rounded border border-strong text-secondary hover:bg-surface-hover';
+  ? 'flex h-9 w-9 items-center justify-center rounded border border-overlay-control text-overlay-control hover:bg-overlay-control-hover/70'
+  : 'flex h-9 w-9 items-center justify-center rounded border border-control text-secondary hover:bg-surface-hover';
 const disabledClass = overlay
-  ? 'relative flex h-9 w-9 cursor-not-allowed items-center justify-center rounded border border-strong text-muted opacity-60'
-  : 'relative flex h-9 w-9 cursor-not-allowed items-center justify-center rounded border border-strong text-muted opacity-60';
+  ? 'relative flex h-9 w-9 cursor-not-allowed items-center justify-center rounded border border-overlay-control text-overlay-muted opacity-60'
+  : 'relative flex h-9 w-9 cursor-not-allowed items-center justify-center rounded border border-control text-disabled opacity-60';
 const badgeClass = overlay
-  ? 'absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-on-accent'
+  ? 'absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent-overlay text-on-accent-overlay'
   : 'absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-on-accent';
 ---
 

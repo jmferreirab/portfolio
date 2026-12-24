@@ -19,7 +19,7 @@ const { navItems } = Astro.props;
     >
       <button
         id="mobile-menu-close"
-        class="p-2 text-muted hover:text-primary"
+        class="p-2 text-meta hover:text-hover"
         aria-label="Close menu"
       >
         <svg
@@ -53,7 +53,7 @@ const { navItems } = Astro.props;
     </ul>
     <div class="mt-auto pb-8 text-end">
       <LangSwitch
-        styles="text-lg font-medium text-secondary text-secondary"
+        styles="text-lg font-medium text-secondary"
       />
     </div>
   </div>
@@ -61,7 +61,7 @@ const { navItems } = Astro.props;
 
 <div
   id="mobile-menu-overlay"
-  class="pointer-events-none fixed top-0 right-0 bottom-0 left-0 z-55 bg-overlay opacity-0 backdrop-brightness-90 transition-opacity duration-300 md:hidden"
+  class="pointer-events-none fixed top-0 right-0 bottom-0 left-0 z-55 bg-overlay-mobile opacity-0 backdrop-brightness-90 transition-opacity duration-300 md:hidden"
 >
 </div>
 

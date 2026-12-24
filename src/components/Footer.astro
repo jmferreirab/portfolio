@@ -9,12 +9,12 @@ const currentYear = new Date().getFullYear();
 ---
 
 <footer
-  class="relative border-t border-subtle bg-surface-footer py-12 text-footer"
+  class="relative border-t border-footer bg-surface-footer py-12 text-footer"
 >
   <a
     href="#"
     aria-label="Back to top"
-    class="absolute -top-px left-1/2 z-10 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-strong bg-surface-raised text-primary shadow-sm transition-colors hover:bg-surface-hover"
+    class="absolute -top-px left-1/2 z-10 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-floating bg-surface-raised text-primary shadow-sm transition-colors hover:bg-surface-hover"
   >
     <ChevronDoubleUp class="size-8" />
   </a>
@@ -65,7 +65,7 @@ const currentYear = new Date().getFullYear();
       </div>
     </div>
     <div
-      class="flex flex-col gap-4 border-t border-subtle pt-8 text-sm md:flex-row md:items-center md:justify-between"
+      class="flex flex-col gap-4 border-t border-footer pt-8 text-sm md:flex-row md:items-center md:justify-between"
     >
       <p>
         © {currentYear}

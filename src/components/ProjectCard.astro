@@ -75,7 +75,7 @@ const t = useTranslations(locale);
       }
     </div>
 
-    <section class="mt-5 border-t border-subtle pt-4 border-strong">
+    <section class="mt-5 border-t border-project-divider pt-4">
       <h4 class="mb-2 text-sm font-semibold text-accent-strong">
         {t.projects.stack}
       </h4>
@@ -92,7 +92,7 @@ const t = useTranslations(locale);
 
     {
       (repository || demo) && (
-        <div class="mt-4 flex flex-wrap gap-4 border-t border-subtle pt-4 border-strong">
+        <div class="mt-4 flex flex-wrap gap-4 border-t border-project-divider pt-4">
           {repository && (
             <a
               href={repository}
