@@ -37,7 +37,6 @@
   --color-overlay-control-hover: var(--overlay-control-hover);
   --color-overlay-muted: var(--text-overlay-muted);
   --color-overlay-label: var(--text-overlay-control);
-  --color-border-accent: var(--accent);
   --color-focus-ring: var(--focus-ring);
   --color-overlay-mobile: var(--overlay-mobile);
   --color-overlay-dialog: var(--overlay-dialog);
@@ -99,7 +98,6 @@
   --text-control: var(--color-gray-700);
   --text-control-strong: var(--color-gray-800);
   --text-hover: var(--color-gray-900);
-  --text-subtle: var(--color-gray-500);
   --text-footer: var(--color-gray-300);
   --text-footer-strong: var(--color-white);
   --text-footer-hover: var(--color-white);
@@ -153,7 +151,6 @@ html[data-theme='blue-dark'] {
   --text-control: var(--color-gray-200);
   --text-control-strong: var(--color-gray-100);
   --text-hover: var(--color-gray-200);
-  --text-subtle: var(--color-gray-500);
   --text-footer: var(--color-gray-400);
   --text-footer-strong: var(--color-gray-100);
   --text-footer-hover: var(--color-gray-200);
@@ -207,7 +204,6 @@ html[data-theme='carbon-dark'] {
   --text-control: #c2c8d0;
   --text-control-strong: #f2f4f7;
   --text-hover: #f2f4f7;
-  --text-subtle: #77818c;
   --text-footer: #929ba6;
   --text-footer-strong: #f2f4f7;
   --text-footer-hover: #f2f4f7;
