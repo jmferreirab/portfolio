@@ -1,0 +1,396 @@
+---
+import type { Project } from '../data/types';
+import { useTranslations, type Locale } from '../i18n/ui';
+import ProjectLinks from './ProjectLinks.astro';
+
+interface Props {
+  projects: Project[];
+  locale: Locale;
+}
+
+const { projects, locale } = Astro.props;
+const t = useTranslations(locale);
+const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<div data-project-showcase class="text-gray-900 dark:text-gray-100">
+  <div class="flex flex-col">
+    <nav
+      data-project-index
+      aria-label={t.projects.projectIndex}
+      class="flex w-full shrink-0 border border-b-0 border-gray-300 bg-white dark:border-gray-700 dark:bg-gray-800"
+    >
+      {
+        projects.map((project, index) => (
+          <button
+            type="button"
+            data-project-index-button
+            aria-label={`${formatIndex(index)}: ${project.translations[locale].title}`}
+            aria-current={index === 0 ? 'true' : undefined}
+            class:list={[
+              'relative flex min-h-10 flex-1 items-center justify-center overflow-hidden border-r border-gray-300 text-xs text-gray-500 last:border-r-0 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700',
+              {
+                'bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-200':
+                  index === 0,
+              },
+            ]}
+          >
+            <span class="relative z-10">{formatIndex(index)}</span>
+            <span
+              data-rail-progress
+              class="project-rail-progress absolute bottom-0 left-0 bg-blue-600 dark:bg-blue-400"
+            />
+          </button>
+        ))
+      }
+    </nav>
+
+    <div class="min-w-0" data-project-slides>
+      {
+        projects.map((project, index) => {
+          const trans = project.translations[locale];
+          return (
+            <article
+              data-project-slide
+              data-project-title={trans.title}
+              data-project-image={project.image}
+              hidden={index !== 0}
+              class="overflow-hidden border border-gray-300 bg-white dark:border-gray-700 dark:bg-gray-800"
+            >
+              <button
+                type="button"
+                data-open-project
+                aria-label={`${t.projects.openDetails}: ${trans.title}`}
+                class="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-blue-500"
+              >
+                <img
+                  src={project.image}
+                  alt=""
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  class="block aspect-video max-h-80 w-full object-cover"
+                />
+                <div class="p-5 md:p-6">
+                  <h3 class="mb-2 text-xl font-semibold text-gray-900 dark:text-gray-100">
+                    {trans.title}
+                  </h3>
+                  <p class="mb-4 leading-relaxed text-gray-700 dark:text-gray-300">
+                    {trans.summary}
+                  </p>
+                  <div
+                    class="flex flex-wrap gap-2"
+                    aria-label={t.projects.technologies}
+                  >
+                    {project.technologies.map((technology) => (
+                      <span class="rounded-sm border border-gray-300 bg-gray-50 px-2 py-1 text-xs font-medium text-gray-700 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-300">
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </button>
+
+              <div class="flex items-center justify-between gap-4 border-t border-gray-300 px-4 py-3 dark:border-gray-700">
+                <ProjectLinks
+                  repository={project.repository}
+                  demo={project.demo}
+                  locale={locale}
+                />
+
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-previous-project
+                    aria-label={t.projects.previousProject}
+                    class="flex h-9 w-9 items-center justify-center rounded border border-gray-300 text-lg text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700"
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    data-next-project
+                    aria-label={t.projects.nextProject}
+                    class="flex h-9 w-9 items-center justify-center rounded border border-gray-300 text-lg text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700"
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+
+              <div data-project-details hidden>
+                <section class="mb-6">
+                  <h3 class="mb-2 text-sm font-semibold tracking-wide text-blue-300 uppercase">
+                    {t.projects.problem}
+                  </h3>
+                  <p class="leading-relaxed text-gray-200">{trans.problem}</p>
+                </section>
+                <section class="mb-6">
+                  <h3 class="mb-2 text-sm font-semibold tracking-wide text-blue-300 uppercase">
+                    {t.projects.solution}
+                  </h3>
+                  <p class="leading-relaxed text-gray-200">{trans.solution}</p>
+                </section>
+                {trans.result && (
+                  <section class="mb-6">
+                    <h3 class="mb-2 text-sm font-semibold tracking-wide text-blue-300 uppercase">
+                      {t.projects.result}
+                    </h3>
+                    <p class="leading-relaxed text-gray-200">{trans.result}</p>
+                  </section>
+                )}
+                <section class="mb-6">
+                  <h3 class="mb-2 text-sm font-semibold tracking-wide text-blue-300 uppercase">
+                    {t.projects.technologies}
+                  </h3>
+                  <div class="flex flex-wrap gap-2">
+                    {project.technologies.map((technology) => (
+                      <span class="rounded-sm border border-gray-500 bg-gray-800/80 px-2 py-1 text-xs font-medium text-gray-200">
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+                </section>
+                <div class="mt-7">
+                  <ProjectLinks
+                    repository={project.repository}
+                    demo={project.demo}
+                    locale={locale}
+                    overlay
+                  />
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  <dialog
+    data-project-dialog
+    aria-label={t.projects.openDetails}
+    class="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-transparent p-0 text-gray-100 backdrop:bg-gray-950/70 backdrop:backdrop-blur-2xl dark:bg-transparent dark:text-gray-100 dark:backdrop:bg-gray-950/70"
+  >
+    <button
+      type="button"
+      data-close-project
+      aria-label={t.projects.closeDetails}
+      class="fixed top-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-gray-400 bg-gray-50 text-2xl leading-none text-gray-800 hover:bg-white dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700"
+      >×</button
+    >
+    <div
+      data-dialog-layout
+      class="mx-auto flex min-h-full max-w-4xl flex-col px-5 md:px-10"
+    >
+      <div
+        class="my-auto flex w-full flex-col items-center gap-5 py-10 md:gap-6 md:py-12"
+      >
+        <img
+          data-dialog-image
+          src=""
+          alt=""
+          class="block max-h-[22vh] w-full max-w-3xl object-cover"
+        />
+        <div class="w-full max-w-3xl py-2 text-left">
+          <h2 data-dialog-title class="mb-7 text-2xl font-bold md:text-3xl">
+          </h2>
+          <div data-dialog-details></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<style>
+  .project-rail-progress {
+    width: var(--project-progress, 0%);
+    height: 0.125rem;
+  }
+</style>
+
+<script>
+  const showcase = document.querySelector<HTMLElement>(
+    '[data-project-showcase]'
+  );
+
+  if (showcase) {
+    const slides = Array.from(
+      showcase.querySelectorAll<HTMLElement>('[data-project-slide]')
+    );
+    const indexButtons = Array.from(
+      showcase.querySelectorAll<HTMLButtonElement>(
+        '[data-project-index-button]'
+      )
+    );
+    const dialog = showcase.querySelector<HTMLDialogElement>(
+      '[data-project-dialog]'
+    );
+    const dialogImage = showcase.querySelector<HTMLImageElement>(
+      '[data-dialog-image]'
+    );
+    const dialogTitle = showcase.querySelector<HTMLElement>(
+      '[data-dialog-title]'
+    );
+    const dialogDetails = showcase.querySelector<HTMLElement>(
+      '[data-dialog-details]'
+    );
+    const closeButton = showcase.querySelector<HTMLButtonElement>(
+      '[data-close-project]'
+    );
+    const duration = 8000;
+    let activeIndex = 0;
+    let remaining = duration;
+    let startedAt = 0;
+    let timer: number | undefined;
+    let isPaused = false;
+    let returnFocus: HTMLElement | null = null;
+
+    const updateRailProgress = (progress: number) => {
+      indexButtons.forEach((button, index) => {
+        const bar = button.querySelector<HTMLElement>('[data-rail-progress]');
+        if (bar) {
+          bar.style.setProperty(
+            '--project-progress',
+            index === activeIndex ? `${progress}%` : '0%'
+          );
+        }
+      });
+    };
+
+    const stopTimer = () => {
+      if (timer !== undefined) {
+        window.clearInterval(timer);
+        timer = undefined;
+      }
+    };
+
+    const startTimer = () => {
+      stopTimer();
+      if (
+        isPaused ||
+        document.hidden ||
+        showcase.closest('[hidden]') ||
+        dialog?.open
+      )
+        return;
+      startedAt = Date.now();
+      timer = window.setInterval(() => {
+        const elapsed = Date.now() - startedAt;
+        const progress = Math.min(
+          100,
+          ((duration - remaining + elapsed) / duration) * 100
+        );
+        updateRailProgress(progress);
+        if (elapsed >= remaining) setActive((activeIndex + 1) % slides.length);
+      }, 80);
+    };
+
+    const setActive = (nextIndex: number) => {
+      stopTimer();
+      activeIndex = (nextIndex + slides.length) % slides.length;
+      remaining = duration;
+      slides.forEach((slide, index) => {
+        slide.hidden = index !== activeIndex;
+      });
+      indexButtons.forEach((button, index) => {
+        const active = index === activeIndex;
+        if (active) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+        button.classList.toggle('bg-blue-50', active);
+        button.classList.toggle('text-blue-700', active);
+        button.classList.toggle('dark:bg-blue-950', active);
+        button.classList.toggle('dark:text-blue-200', active);
+      });
+      updateRailProgress(0);
+      startTimer();
+    };
+
+    const pauseTimer = () => {
+      if (timer !== undefined) {
+        remaining = Math.max(0, remaining - (Date.now() - startedAt));
+        stopTimer();
+      }
+      isPaused = true;
+    };
+
+    const resumeTimer = () => {
+      isPaused = false;
+      startTimer();
+    };
+
+    indexButtons.forEach((button, index) =>
+      button.addEventListener('click', () => setActive(index))
+    );
+    slides.forEach((slide, index) => {
+      slide
+        .querySelector('[data-previous-project]')
+        ?.addEventListener('click', () => setActive(index - 1));
+      slide
+        .querySelector('[data-next-project]')
+        ?.addEventListener('click', () => setActive(index + 1));
+      slide
+        .querySelector('[data-open-project]')
+        ?.addEventListener('click', () => {
+          if (!dialog || !dialogImage || !dialogTitle || !dialogDetails) return;
+          returnFocus =
+            document.activeElement instanceof HTMLElement
+              ? document.activeElement
+              : null;
+          dialogImage.src = slide.dataset.projectImage ?? '';
+          dialogImage.alt = slide.dataset.projectTitle ?? '';
+          dialogTitle.textContent = slide.dataset.projectTitle ?? '';
+          dialog.setAttribute('aria-label', slide.dataset.projectTitle ?? '');
+          const details = slide.querySelector<HTMLElement>(
+            '[data-project-details]'
+          );
+          dialogDetails.replaceChildren(
+            ...(details ? Array.from(details.cloneNode(true).childNodes) : [])
+          );
+          dialog.showModal();
+          closeButton?.focus();
+          pauseTimer();
+        });
+    });
+
+    closeButton?.addEventListener('click', () => dialog?.close());
+    dialog?.addEventListener('click', (event) => {
+      if (
+        event.target === dialog ||
+        (event.target instanceof HTMLElement &&
+          event.target.hasAttribute('data-dialog-layout'))
+      ) {
+        dialog.close();
+      }
+    });
+    dialog?.addEventListener('close', () => {
+      if (dialogDetails) dialogDetails.replaceChildren();
+      returnFocus?.focus();
+      returnFocus = null;
+      resumeTimer();
+    });
+    showcase.addEventListener('pointerenter', pauseTimer);
+    showcase.addEventListener('pointerleave', resumeTimer);
+    showcase.addEventListener('focusin', pauseTimer);
+    showcase.addEventListener('focusout', () =>
+      window.setTimeout(() => {
+        if (!showcase.contains(document.activeElement)) resumeTimer();
+      }, 0)
+    );
+    showcase.addEventListener('keydown', (event) => {
+      if (dialog?.open) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        setActive(activeIndex - 1);
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        setActive(activeIndex + 1);
+      }
+    });
+    document.addEventListener('visibilitychange', () =>
+      document.hidden ? pauseTimer() : resumeTimer()
+    );
+    window.addEventListener('project-showcase:activate', resumeTimer);
+    window.addEventListener('project-showcase:deactivate', pauseTimer);
+  }
+</script>

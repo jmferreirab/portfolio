@@ -3,6 +3,7 @@ import { projectData } from '../data/collections';
 import { useTranslations, type Locale } from '../i18n/ui';
 import { SECTION_IDS } from '../constants/navigation';
 import ProjectCard from './ProjectCard.astro';
+import ProjectShowcase from './ProjectShowcase.astro';
 
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const t = useTranslations(locale);
@@ -18,7 +19,33 @@ const t = useTranslations(locale);
     >
       {t.projects.title}
     </h2>
-    <div class="grid grid-cols-1 gap-8 xl:grid-cols-2">
+    <div
+      class="mb-8 flex flex-wrap gap-2"
+      role="group"
+      aria-label={t.projects.viewOptions}
+    >
+      <button
+        type="button"
+        data-project-view-button="cards"
+        aria-pressed="true"
+        class="rounded-md border border-blue-600 bg-blue-600 px-4 py-2 text-sm font-medium text-white dark:border-blue-500 dark:bg-blue-500"
+      >
+        {t.projects.cardView}
+      </button>
+      <button
+        type="button"
+        data-project-view-button="showcase"
+        aria-pressed="false"
+        class="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+      >
+        {t.projects.showcaseView}
+      </button>
+    </div>
+
+    <div
+      data-project-view="cards"
+      class="grid grid-cols-1 gap-8 xl:grid-cols-2"
+    >
       {
         projectData.map((project) => {
           const trans = project.translations[locale];
@@ -37,5 +64,47 @@ const t = useTranslations(locale);
         })
       }
     </div>
+    <div data-project-view="showcase" hidden>
+      <ProjectShowcase projects={projectData} locale={locale} />
+    </div>
   </div>
 </section>
+
+<script>
+  const projectViewButtons = document.querySelectorAll<HTMLButtonElement>(
+    '[data-project-view-button]'
+  );
+  const projectViews = document.querySelectorAll<HTMLElement>(
+    '[data-project-view]'
+  );
+
+  projectViewButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const selectedView = button.dataset.projectViewButton;
+
+      projectViews.forEach((view) => {
+        view.hidden = view.dataset.projectView !== selectedView;
+      });
+      window.dispatchEvent(
+        new Event(
+          selectedView === 'showcase'
+            ? 'project-showcase:activate'
+            : 'project-showcase:deactivate'
+        )
+      );
+      projectViewButtons.forEach((viewButton) => {
+        const isSelected = viewButton === button;
+        viewButton.setAttribute('aria-pressed', String(isSelected));
+        viewButton.classList.toggle('border-blue-600', isSelected);
+        viewButton.classList.toggle('bg-blue-600', isSelected);
+        viewButton.classList.toggle('text-white', isSelected);
+        viewButton.classList.toggle('dark:border-blue-500', isSelected);
+        viewButton.classList.toggle('dark:bg-blue-500', isSelected);
+        viewButton.classList.toggle('border-gray-300', !isSelected);
+        viewButton.classList.toggle('text-gray-700', !isSelected);
+        viewButton.classList.toggle('dark:border-gray-700', !isSelected);
+        viewButton.classList.toggle('dark:text-gray-300', !isSelected);
+      });
+    });
+  });
+</script>

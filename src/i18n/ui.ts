@@ -1,8 +1,7 @@
 export const ui = {
   en: {
     role: 'Senior Software Engineer',
-    description:
-      'Senior Software Engineer specializing in backend development, distributed systems, and data integration',
+    description: 'Senior Software Engineer specializing in backend development, distributed systems, and data integration',
     nav: {
       about: 'About',
       experience: 'Experience',
@@ -13,23 +12,18 @@ export const ui = {
     language: { switch: 'ES' },
     hero: {
       specialist: 'Python specialist',
-      specialistText:
-        'with 5+ years of experience developing data-intensive systems.',
-      paragraph:
-        'I am focused on building software that is reliable, secure, and actually enjoyable to use. I pay close attention to details, and strongly believe that working closely with users is critical to build better products.',
+      specialistText: 'with 5+ years of experience developing data-intensive systems.',
+      paragraph: 'I am focused on building software that is reliable, secure, and actually enjoyable to use. I pay close attention to details, and strongly believe that working closely with users is critical to build better products.',
       getInTouch: 'Get in touch',
     },
     about: {
       title: 'About me',
       background: 'Background:',
-      backgroundText:
-        'I started programming with Java at university in 2014 and transitioned to the Python/JS ecosystems in 2019.',
+      backgroundText: 'I started programming with Java at university in 2014 and transitioned to the Python/JS ecosystems in 2019.',
       previousWork: 'Previous work:',
-      previousWorkText:
-        'I have worked extensively on backend services, system architecture, data pipelines, AI integration, M365 and enterprise cloud environments.',
+      previousWorkText: 'I have worked extensively on backend services, system architecture, data pipelines, AI integration, M365 and enterprise cloud environments.',
       humanSide: 'The human side:',
-      humanSideText:
-        "Off the clock, you'll find me exercising, cooking, exploring cybersecurity reports and AI trends, or automating something.",
+      humanSideText: "Off the clock, you'll find me exercising, cooking, exploring cybersecurity reports and AI trends, or automating something.",
     },
     experience: { title: 'Experience', present: 'Present' },
     projects: {
@@ -40,6 +34,17 @@ export const ui = {
       stack: 'Stack',
       repository: 'Repository',
       demo: 'Demo',
+      viewOptions: 'Project display options',
+      cardView: 'Full cards',
+      showcaseView: 'Carousel',
+      projectIndex: 'Choose a project',
+      previousProject: 'Previous project',
+      nextProject: 'Next project',
+      openDetails: 'Open project details',
+      closeDetails: 'Close project details',
+      technologies: 'Technologies',
+      repositoryUnavailable: 'Repository link unavailable',
+      demoUnavailable: 'Live demo link unavailable',
     },
     skills: {
       title: 'Technical Skills',
@@ -60,8 +65,7 @@ export const ui = {
       github: 'Follow on GitHub',
     },
     footer: {
-      description:
-        'Senior Software Engineer specializing in distributed systems and data infrastructure.',
+      description: 'Senior Software Engineer specializing in distributed systems and data infrastructure.',
       quickLinks: 'Quick Links',
       backToTop: 'Back to top',
       rights: 'All rights reserved.',
@@ -72,8 +76,7 @@ export const ui = {
   },
   es: {
     role: 'Ingeniero de Software Senior',
-    description:
-      'Ingeniero de Software Senior especializado en desarrollo backend, sistemas distribuidos e integración de datos',
+    description: 'Ingeniero de Software Senior especializado en desarrollo backend, sistemas distribuidos e integración de datos',
     nav: {
       about: 'Sobre mí',
       experience: 'Experiencia',
@@ -84,23 +87,18 @@ export const ui = {
     language: { switch: 'EN' },
     hero: {
       specialist: 'Especialista en Python',
-      specialistText:
-        'con más de 5 años de experiencia desarrollando sistemas intensivos en datos.',
-      paragraph:
-        'Me enfoco en construir software confiable, seguro y realmente agradable de usar. Presto mucha atención a los detalles y creo firmemente que trabajar de cerca con los usuarios es fundamental para crear mejores productos.',
+      specialistText: 'con más de 5 años de experiencia desarrollando sistemas intensivos en datos.',
+      paragraph: 'Me enfoco en construir software confiable, seguro y realmente agradable de usar. Presto mucha atención a los detalles y creo firmemente que trabajar de cerca con los usuarios es fundamental para crear mejores productos.',
       getInTouch: 'Contáctame',
     },
     about: {
       title: 'Sobre mí',
       background: 'Formación:',
-      backgroundText:
-        'Comencé a programar con Java en la universidad en 2014 y pasé a los ecosistemas de Python/JS en 2019.',
+      backgroundText: 'Comencé a programar con Java en la universidad en 2014 y pasé a los ecosistemas de Python/JS en 2019.',
       previousWork: 'Experiencia previa:',
-      previousWorkText:
-        'He trabajado ampliamente en servicios backend, arquitectura de sistemas, pipelines de datos, integración de IA, M365 y entornos empresariales en la nube.',
+      previousWorkText: 'He trabajado ampliamente en servicios backend, arquitectura de sistemas, pipelines de datos, integración de IA, M365 y entornos empresariales en la nube.',
       humanSide: 'El lado humano:',
-      humanSideText:
-        'Fuera del trabajo, me encontrarás haciendo ejercicio, cocinando, explorando informes de ciberseguridad y tendencias de IA, o automatizando algo.',
+      humanSideText: 'Fuera del trabajo, me encontrarás haciendo ejercicio, cocinando, explorando informes de ciberseguridad y tendencias de IA, o automatizando algo.',
     },
     experience: { title: 'Experiencia', present: 'Actualidad' },
     projects: {
@@ -111,6 +109,17 @@ export const ui = {
       stack: 'Tecnologías',
       repository: 'Repositorio',
       demo: 'Demo',
+      viewOptions: 'Opciones de visualización de proyectos',
+      cardView: 'Tarjetas completas',
+      showcaseView: 'Carrusel',
+      projectIndex: 'Elegir un proyecto',
+      previousProject: 'Proyecto anterior',
+      nextProject: 'Proyecto siguiente',
+      openDetails: 'Abrir detalles del proyecto',
+      closeDetails: 'Cerrar detalles del proyecto',
+      technologies: 'Tecnologías',
+      repositoryUnavailable: 'Enlace al repositorio no disponible',
+      demoUnavailable: 'Enlace a la demo no disponible',
     },
     skills: {
       title: 'Habilidades técnicas',
@@ -131,8 +140,7 @@ export const ui = {
       github: 'Seguir en GitHub',
     },
     footer: {
-      description:
-        'Ingeniero de Software Senior especializado en sistemas distribuidos e infraestructura de datos.',
+      description: 'Ingeniero de Software Senior especializado en sistemas distribuidos e infraestructura de datos.',
       quickLinks: 'Enlaces rápidos',
       backToTop: 'Volver arriba',
       rights: 'Todos los derechos reservados.',
