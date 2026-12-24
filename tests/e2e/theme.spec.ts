@@ -50,7 +50,8 @@ test.describe('Theme Management', () => {
   });
 
   test('provides a localized theme control on Spanish route', async ({ page }) => {
-    await page.goto('/es/');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('./es');
     const themeToggle = page.locator('#theme-toggle-btn');
     await expect(themeToggle).toBeVisible();
     await expect(themeToggle).toHaveAttribute('aria-label', /Cambiar tema de color/);

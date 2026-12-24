@@ -16,8 +16,11 @@ test.describe('Home Page', () => {
     await expect(page.locator('#projects')).toBeVisible();
     await expect(page.locator('#skills')).toBeVisible();
     await expect(page.locator('#contact')).toBeVisible();
-    await expect(
-      page.getByRole('button', { name: 'Switch to dark mode' })
-    ).toBeVisible();
+    const themeToggle = page.locator('#theme-toggle-btn');
+    await expect(themeToggle).toBeVisible();
+    await expect(themeToggle).toHaveAttribute(
+      'aria-label',
+      /^Switch color theme to /
+    );
   });
 });
