@@ -13,12 +13,12 @@ const t = useTranslations(locale);
 const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
 ---
 
-<div data-project-showcase class="text-gray-900 dark:text-gray-100">
-  <div class="flex flex-col shadow-[0px_5px_5px_0px_#00000050]">
+<div data-project-showcase class="text-primary">
+  <div class="flex flex-col shadow-showcase">
     <nav
       data-project-index
       aria-label={t.projects.projectIndex}
-      class="flex w-full shrink-0 border border-b-0 border-gray-300 bg-white dark:border-gray-900 dark:bg-gray-800"
+      class="flex w-full shrink-0 border border-b-0 border-strong bg-surface-raised"
     >
       {
         projects.map((project, index) => (
@@ -28,9 +28,9 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
             aria-label={`${formatIndex(index)}: ${project.translations[locale].title}`}
             aria-current={index === 0 ? 'true' : undefined}
             class:list={[
-              'relative flex min-h-10 flex-1 items-center justify-center overflow-hidden border-r border-gray-300 text-xs text-gray-500 last:border-r-0 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700',
+              'relative flex min-h-10 flex-1 items-center justify-center overflow-hidden border-r border-strong text-xs text-muted last:border-r-0 hover:bg-surface-hover',
               {
-                'bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-200':
+                'bg-accent-soft text-accent-strong':
                   index === 0,
               },
             ]}
@@ -38,7 +38,7 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
             <span class="relative z-10">{formatIndex(index)}</span>
             <span
               data-rail-progress
-              class="project-rail-progress absolute bottom-0 left-0 bg-blue-600 dark:bg-gray-400"
+              class="project-rail-progress absolute bottom-0 left-0 bg-accent"
             />
           </button>
         ))
@@ -55,13 +55,13 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
               data-project-title={trans.title}
               data-project-image={project.image}
               hidden={index !== 0}
-              class="overflow-hidden border border-gray-300 bg-white dark:border-gray-700 dark:bg-gray-800"
+              class="overflow-hidden border border-strong bg-surface-raised"
             >
               <button
                 type="button"
                 data-open-project
                 aria-label={`${t.projects.openDetails}: ${trans.title}`}
-                class="block w-full text-left focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-blue-500"
+                class="block w-full text-left focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-focus-ring"
               >
                 <img
                   src={project.image}
@@ -71,10 +71,10 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
                   class="block aspect-video max-h-80 w-full object-cover"
                 />
                 <div class="p-5 md:p-6">
-                  <h3 class="mb-2 text-xl font-semibold text-gray-900 dark:text-gray-100">
+                  <h3 class="mb-2 text-xl font-semibold text-primary">
                     {trans.title}
                   </h3>
-                  <p class="mb-4 leading-relaxed text-gray-700 dark:text-gray-300">
+                  <p class="mb-4 leading-relaxed text-secondary">
                     {trans.summary}
                   </p>
                   <div
@@ -82,7 +82,7 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
                     aria-label={t.projects.technologies}
                   >
                     {project.technologies.map((technology) => (
-                      <span class="inline-flex rounded bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700 dark:bg-[#161c2f] dark:text-blue-300">
+                      <span class="inline-flex rounded bg-accent-soft px-3 py-1 text-xs font-medium text-accent-strong">
                         {technology}
                       </span>
                     ))}
@@ -90,7 +90,7 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
                 </div>
               </button>
 
-              <div class="flex items-center justify-between gap-4 border-t border-gray-300 px-4 py-3 dark:border-gray-700">
+              <div class="flex items-center justify-between gap-4 border-t border-strong px-4 py-3">
                 <ProjectLinks
                   repository={project.repository}
                   demo={project.demo}
@@ -102,7 +102,7 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
                     type="button"
                     data-previous-project
                     aria-label={t.projects.previousProject}
-                    class="flex h-9 w-9 items-center justify-center rounded-sm border border-gray-300 text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700"
+                    class="flex h-9 w-9 items-center justify-center rounded-sm border border-strong text-secondary hover:bg-surface-hover"
                   >
                     <svg
                       aria-hidden="true"
@@ -121,7 +121,7 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
                     type="button"
                     data-next-project
                     aria-label={t.projects.nextProject}
-                    class="flex h-9 w-9 items-center justify-center rounded-sm border border-gray-300 text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700"
+                    class="flex h-9 w-9 items-center justify-center rounded-sm border border-strong text-secondary hover:bg-surface-hover"
                   >
                     <svg
                       aria-hidden="true"
@@ -141,27 +141,27 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
 
               <div data-project-details hidden>
                 <section class="mb-6">
-                  <h3 class="mb-2 text-sm font-semibold tracking-wide text-blue-700 uppercase dark:text-blue-300">
+                  <h3 class="mb-2 text-sm font-semibold tracking-wide text-accent-strong uppercase">
                     {t.projects.problem}
                   </h3>
-                  <p class="leading-relaxed text-gray-700 dark:text-gray-300">
+                  <p class="leading-relaxed text-secondary">
                     {trans.problem}
                   </p>
                 </section>
                 <section class="mb-6">
-                  <h3 class="mb-2 text-sm font-semibold tracking-wide text-blue-700 uppercase dark:text-blue-300">
+                  <h3 class="mb-2 text-sm font-semibold tracking-wide text-accent-strong uppercase">
                     {t.projects.solution}
                   </h3>
-                  <p class="leading-relaxed text-gray-700 dark:text-gray-300">
+                  <p class="leading-relaxed text-secondary">
                     {trans.solution}
                   </p>
                 </section>
                 {trans.result && (
                   <section class="mb-6">
-                    <h3 class="mb-2 text-sm font-semibold tracking-wide text-blue-700 uppercase dark:text-blue-300">
+                    <h3 class="mb-2 text-sm font-semibold tracking-wide text-accent-strong uppercase">
                       {t.projects.result}
                     </h3>
-                    <p class="leading-relaxed text-gray-700 dark:text-gray-300">
+                    <p class="leading-relaxed text-secondary">
                       {trans.result}
                     </p>
                   </section>
@@ -169,7 +169,7 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
                 <section class="mb-6">
                   <div class="flex flex-wrap gap-2">
                     {project.technologies.map((technology) => (
-                      <span class="inline-flex rounded bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700 dark:bg-[#161c2f] dark:text-blue-300">
+                      <span class="inline-flex rounded bg-accent-soft px-3 py-1 text-xs font-medium text-accent-strong">
                         {technology}
                       </span>
                     ))}
@@ -193,13 +193,13 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
   <dialog
     data-project-dialog
     aria-label={t.projects.openDetails}
-    class="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-transparent p-0 text-gray-900 backdrop:bg-slate-900/55 backdrop:backdrop-blur-sm dark:bg-transparent dark:text-gray-100 dark:backdrop:bg-slate-950/80"
+    class="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-transparent p-0 text-primary backdrop:bg-overlay backdrop:backdrop-blur-sm"
   >
     <button
       type="button"
       data-close-project
       aria-label={t.projects.closeDetails}
-      class="fixed top-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 bg-white text-2xl leading-none text-gray-800 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700"
+      class="fixed top-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-strong bg-surface-raised text-2xl leading-none text-primary hover:bg-surface-hover"
       >×</button
     >
     <div
@@ -207,7 +207,7 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
       class="mx-auto flex min-h-full max-w-4xl flex-col px-6"
     >
       <div
-        class="my-auto flex w-full flex-col items-center overflow-hidden border border-gray-300 bg-white shadow-[0px_10px_30px_5px_#11213270] dark:border-gray-700 dark:bg-gray-800"
+        class="my-auto flex w-full flex-col items-center overflow-hidden border border-strong bg-surface-raised shadow-dialog"
       >
         <img
           data-dialog-image
@@ -218,7 +218,7 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
         <div class="w-full px-5 py-5 text-left md:px-7 md:py-6">
           <h2
             data-dialog-title
-            class="mb-7 text-2xl font-bold text-gray-900 md:text-3xl dark:text-gray-100"
+            class="mb-7 text-2xl font-bold text-primary md:text-3xl"
           >
           </h2>
           <div data-dialog-details></div>
@@ -323,10 +323,8 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
         const active = index === activeIndex;
         if (active) button.setAttribute('aria-current', 'true');
         else button.removeAttribute('aria-current');
-        button.classList.toggle('bg-blue-50', active);
-        button.classList.toggle('text-blue-700', active);
-        button.classList.toggle('dark:bg-blue-950', active);
-        button.classList.toggle('dark:text-blue-200', active);
+        button.classList.toggle('bg-accent-soft', active);
+        button.classList.toggle('text-accent-strong', active);
       });
       updateRailProgress(0);
       startTimer();

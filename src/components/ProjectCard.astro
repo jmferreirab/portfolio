@@ -27,7 +27,7 @@ const t = useTranslations(locale);
 ---
 
 <article
-  class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-800"
+  class="overflow-hidden rounded-xl border border-subtle bg-surface-raised shadow-sm"
 >
   <img
     src={image}
@@ -38,25 +38,25 @@ const t = useTranslations(locale);
   />
 
   <div class="p-5 md:p-6">
-    <h3 class="mb-5 text-xl font-bold text-gray-900 dark:text-gray-100">
+    <h3 class="mb-5 text-xl font-bold text-primary">
       {title}
     </h3>
 
     <div class="space-y-5">
       <section>
-        <h4 class="mb-1 text-sm font-semibold text-blue-700 dark:text-blue-300">
+        <h4 class="mb-1 text-sm font-semibold text-accent-strong">
           {t.projects.problem}
         </h4>
-        <p class="leading-relaxed text-gray-700 dark:text-gray-300">
+        <p class="leading-relaxed text-secondary">
           {problem}
         </p>
       </section>
 
       <section>
-        <h4 class="mb-1 text-sm font-semibold text-blue-700 dark:text-blue-300">
+        <h4 class="mb-1 text-sm font-semibold text-accent-strong">
           {t.projects.solution}
         </h4>
-        <p class="leading-relaxed text-gray-700 dark:text-gray-300">
+        <p class="leading-relaxed text-secondary">
           {solution}
         </p>
       </section>
@@ -64,10 +64,10 @@ const t = useTranslations(locale);
       {
         result && (
           <section>
-            <h4 class="mb-1 text-sm font-semibold text-blue-700 dark:text-blue-300">
+            <h4 class="mb-1 text-sm font-semibold text-accent-strong">
               {t.projects.result}
             </h4>
-            <p class="leading-relaxed text-gray-700 dark:text-gray-300">
+            <p class="leading-relaxed text-secondary">
               {result}
             </p>
           </section>
@@ -75,14 +75,14 @@ const t = useTranslations(locale);
       }
     </div>
 
-    <section class="mt-5 border-t border-gray-200 pt-4 dark:border-gray-700">
-      <h4 class="mb-2 text-sm font-semibold text-blue-700 dark:text-blue-300">
+    <section class="mt-5 border-t border-subtle pt-4 border-strong">
+      <h4 class="mb-2 text-sm font-semibold text-accent-strong">
         {t.projects.stack}
       </h4>
       <div class="flex flex-wrap gap-2">
         {
           technologies.map((tech) => (
-            <span class="inline-flex rounded bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+            <span class="inline-flex rounded bg-accent-soft px-3 py-1 text-sm font-medium text-accent-strong">
               {tech}
             </span>
           ))
@@ -92,13 +92,13 @@ const t = useTranslations(locale);
 
     {
       (repository || demo) && (
-        <div class="mt-4 flex flex-wrap gap-4 border-t border-gray-200 pt-4 dark:border-gray-700">
+        <div class="mt-4 flex flex-wrap gap-4 border-t border-subtle pt-4 border-strong">
           {repository && (
             <a
               href={repository}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+              class="text-accent transition-colors hover:text-accent-hover"
             >
               Repository →
             </a>
@@ -108,7 +108,7 @@ const t = useTranslations(locale);
               href={demo}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+              class="text-accent transition-colors hover:text-accent-hover"
             >
               Demo →
             </a>

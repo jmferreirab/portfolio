@@ -1,22 +1,23 @@
 /**
- * Dark Mode Management Script
+ * Color theme management
  * Handles:
  * - System preference detection
  * - User preference storage
- * - DOM manipulation for dark mode
- * - Toggle functionality
+ * - DOM theme selection
+ * - Three-theme cycling
  */
 
 const STORAGE_KEY = 'portfolio-theme-preference';
 
-type ThemeMode = 'light' | 'dark';
+export type ThemeMode = 'light' | 'blue-dark' | 'carbon-dark';
+const THEMES: ThemeMode[] = ['light', 'blue-dark', 'carbon-dark'];
 
 interface ThemePreference {
   mode: ThemeMode;
 }
 
 export function isThemeMode(value: unknown): value is ThemeMode {
-  return value === 'light' || value === 'dark';
+  return value === 'light' || value === 'blue-dark' || value === 'carbon-dark';
 }
 
 export function getEffectiveTheme(): ThemeMode {
@@ -27,7 +28,7 @@ export function getEffectiveTheme(): ThemeMode {
   }
 
   return window.matchMedia('(prefers-color-scheme: dark)').matches
-    ? 'dark'
+    ? 'blue-dark'
     : 'light';
 }
 
@@ -36,13 +37,12 @@ export function getEffectiveTheme(): ThemeMode {
  */
 function applyTheme(theme: ThemeMode) {
   const html = document.documentElement;
-  if (theme === 'dark') {
-    html.classList.add('dark');
-    document.documentElement.style.colorScheme = 'dark';
-  } else {
-    html.classList.remove('dark');
-    document.documentElement.style.colorScheme = 'light';
-  }
+  html.dataset.theme = theme;
+  html.style.colorScheme = theme === 'light' ? 'light' : 'dark';
+  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute(
+    'content',
+    theme === 'light' ? '#ffffff' : theme === 'blue-dark' ? '#030712' : '#17191c'
+  );
 }
 
 /**
@@ -53,6 +53,9 @@ export function getSavedPreference(): ThemePreference | null {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const parsed = JSON.parse(saved);
+      if (parsed.mode === 'dark') {
+        return { mode: 'blue-dark' };
+      }
       if (isThemeMode(parsed.mode)) {
         return parsed;
       }
@@ -75,11 +78,12 @@ export function savePreference(preference: ThemePreference) {
 }
 
 /**
- * Toggle between light, dark, and system modes
+ * Cycle through the three color themes
  */
 function toggleTheme() {
   const currentPref = getEffectiveTheme();
-  let nextMode: ThemeMode = currentPref === 'light' ? 'dark' : 'light';
+  const currentIndex = THEMES.indexOf(currentPref);
+  const nextMode = THEMES[(currentIndex + 1) % THEMES.length];
 
   savePreference({ mode: nextMode });
   applyTheme(nextMode);
@@ -100,15 +104,31 @@ function updateThemeButton(mode: ThemeMode) {
   const button = document.getElementById('theme-toggle-btn');
   if (!button) return;
 
-  let newLabel =
-    mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  const buttonLabels = {
+    en: {
+      light: 'Light',
+      'blue-dark': 'Blue dark',
+      'carbon-dark': 'Carbon dark',
+      to: 'Switch color theme to',
+    },
+    es: {
+      light: 'claro',
+      'blue-dark': 'oscuro azul',
+      'carbon-dark': 'oscuro carbón',
+      to: 'Cambiar tema de color a',
+    },
+  } as const;
+  const language = document.documentElement.lang.startsWith('es') ? 'es' : 'en';
+  const currentIndex = THEMES.indexOf(mode);
+  const nextMode = THEMES[(currentIndex + 1) % THEMES.length];
+  const newLabel = `${buttonLabels[language].to} ${buttonLabels[language][nextMode]}`;
 
   button.setAttribute('aria-label', newLabel);
   button.title = newLabel;
 }
 
 /**
- * Initialize dark mode
+ * Initialize color theme
  */
 export function initDarkMode() {
   const effectiveTheme = getEffectiveTheme();
@@ -121,7 +141,7 @@ export function initDarkMode() {
     // If the user has explicitly selected light/dark,
     // system changes should have no effect.
     if (!getSavedPreference()) {
-      const theme = e.matches ? 'dark' : 'light';
+      const theme = e.matches ? 'blue-dark' : 'light';
 
       applyTheme(theme);
       updateThemeButton(theme);

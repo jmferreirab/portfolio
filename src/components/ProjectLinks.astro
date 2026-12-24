@@ -11,14 +11,14 @@ interface Props {
 const { repository, demo, locale, overlay = false } = Astro.props;
 const t = useTranslations(locale);
 const linkClass = overlay
-  ? 'flex h-9 w-9 items-center justify-center rounded border border-gray-500 text-gray-200 hover:bg-gray-800/70'
-  : 'flex h-9 w-9 items-center justify-center rounded border border-gray-300 text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700';
+  ? 'flex h-9 w-9 items-center justify-center rounded border border-strong text-secondary hover:bg-surface-hover/70'
+  : 'flex h-9 w-9 items-center justify-center rounded border border-strong text-secondary hover:bg-surface-hover';
 const disabledClass = overlay
-  ? 'relative flex h-9 w-9 cursor-not-allowed items-center justify-center rounded border border-gray-500 text-gray-500 opacity-60'
-  : 'relative flex h-9 w-9 cursor-not-allowed items-center justify-center rounded border border-gray-300 text-gray-400 opacity-60 dark:border-gray-600 dark:text-gray-500';
+  ? 'relative flex h-9 w-9 cursor-not-allowed items-center justify-center rounded border border-strong text-muted opacity-60'
+  : 'relative flex h-9 w-9 cursor-not-allowed items-center justify-center rounded border border-strong text-muted opacity-60';
 const badgeClass = overlay
-  ? 'absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-400 text-gray-950'
-  : 'absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-600 text-white dark:bg-blue-400 dark:text-gray-950';
+  ? 'absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-on-accent'
+  : 'absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-on-accent';
 ---
 
 <div class="flex items-center gap-2">

@@ -1,38 +1,139 @@
 @import 'tailwindcss';
 
-@custom-variant dark (&:where(.dark, .dark *));
-
-@theme {
-  --color-accent: #3b82f6;
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-footer: var(--surface-footer);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
+  --color-footer: var(--text-footer);
+  --color-footer-strong: var(--text-footer-strong);
+  --color-footer-hover: var(--text-footer-hover);
+  --color-accent: var(--accent);
+  --color-accent-action: var(--accent-action);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-border-accent: var(--accent);
+  --color-focus-ring: var(--focus-ring);
+  --color-overlay: var(--overlay);
+  --shadow-showcase: var(--shadow-showcase-token);
+  --shadow-dialog: var(--shadow-dialog-token);
   --font-family-sans:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
     Arial, sans-serif;
   --line-height-relaxed: 1.75;
 }
 
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --surface-muted: #f9fafb;
+  --surface-raised: #ffffff;
+  --surface-hover: #f3f4f6;
+  --surface-footer: #111827;
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #4b5563;
+  --text-subtle: #6b7280;
+  --text-footer: #d1d5db;
+  --text-footer-strong: #ffffff;
+  --text-footer-hover: #ffffff;
+  --accent: #2563eb;
+  --accent-action: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-strong: #1d4ed8;
+  --on-accent: #ffffff;
+  --border-subtle: #e5e7eb;
+  --border-strong: #d1d5db;
+  --focus-ring: #3b82f6;
+  --overlay: rgb(15 23 42 / 0.55);
+  --shadow-showcase-token: 0 5px 5px 0 rgb(17 33 50 / 0.28);
+  --shadow-dialog-token: 0 10px 30px 5px rgb(17 33 50 / 0.44);
+}
+
+html[data-theme='blue-dark'] {
+  color-scheme: dark;
+  --surface: #030712;
+  --surface-muted: #111827;
+  --surface-raised: #1f2937;
+  --surface-hover: #374151;
+  --surface-footer: #030712;
+  --text-primary: #f3f4f6;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --text-subtle: #6b7280;
+  --text-footer: #9ca3af;
+  --text-footer-strong: #f3f4f6;
+  --text-footer-hover: #f3f4f6;
+  --accent: #60a5fa;
+  --accent-action: #2563eb;
+  --accent-hover: #93c5fd;
+  --accent-soft: #172554;
+  --accent-strong: #bfdbfe;
+  --on-accent: #ffffff;
+  --border-subtle: #1f2937;
+  --border-strong: #374151;
+  --focus-ring: #60a5fa;
+  --overlay: rgb(2 6 23 / 0.8);
+  --shadow-showcase-token: 0 5px 5px 0 rgb(0 0 0 / 0.31);
+  --shadow-dialog-token: 0 10px 30px 5px rgb(0 0 0 / 0.5);
+}
+
+html[data-theme='carbon-dark'] {
+  color-scheme: dark;
+  --surface: #17191c;
+  --surface-muted: #1d2024;
+  --surface-raised: #24282d;
+  --surface-hover: #2b3036;
+  --surface-footer: #1d2024;
+  --text-primary: #f2f4f7;
+  --text-secondary: #c2c8d0;
+  --text-muted: #929ba6;
+  --text-subtle: #77818c;
+  --text-footer: #929ba6;
+  --text-footer-strong: #f2f4f7;
+  --text-footer-hover: #f2f4f7;
+  --accent: #78aaff;
+  --accent-action: #78aaff;
+  --accent-hover: #a0c2ff;
+  --accent-soft: #26364d;
+  --accent-strong: #c6dcff;
+  --on-accent: #111827;
+  --border-subtle: #343a42;
+  --border-strong: #454d57;
+  --focus-ring: #91baff;
+  --overlay: rgb(10 12 15 / 0.78);
+  --shadow-showcase-token: 0 5px 5px 0 rgb(0 0 0 / 0.34);
+  --shadow-dialog-token: 0 10px 30px 5px rgb(0 0 0 / 0.5);
+}
+
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color-scheme: light dark;
 }
 
 section[id] {
   scroll-margin-top: 2rem;
 }
 
-html.dark {
-  color-scheme: dark;
-}
-
 body {
-  @apply bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100;
+  @apply bg-surface text-primary;
   font-feature-settings: 'kern';
 }
 
 /* Smooth focus states for accessibility */
 *:focus-visible {
-  @apply outline-2 outline-offset-2 outline-blue-500 dark:outline-blue-400;
+  @apply outline-2 outline-offset-2 outline-focus-ring;
 }
 
 /* Remove focus outline for mouse users, keep for keyboard */

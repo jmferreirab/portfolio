@@ -1,34 +1,60 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Theme Management', () => {
-  test('should toggle dark mode on click', async ({ page }) => {
+  test('cycles through all three color themes', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('');
 
     const themeToggle = page.locator('#theme-toggle-btn');
     await expect(themeToggle).toBeVisible();
 
-    // Initial state check (assume light by default or system)
-    const initialClass = await page.locator('html').getAttribute('class');
+    const html = page.locator('html');
+    await expect(html).toHaveAttribute('data-theme', 'light');
 
     await themeToggle.click();
-
-    // Verify .dark class is applied/removed
-    const newClass = await page.locator('html').getAttribute('class');
-    if (initialClass?.includes('dark')) {
-      expect(newClass).not.toContain('dark');
-    } else {
-      expect(newClass).toContain('dark');
-    }
+    await expect(html).toHaveAttribute('data-theme', 'blue-dark');
+    await themeToggle.click();
+    await expect(html).toHaveAttribute('data-theme', 'carbon-dark');
+    await themeToggle.click();
+    await expect(html).toHaveAttribute('data-theme', 'light');
   });
 
-  test('should persist theme preference in localStorage', async ({ page }) => {
+  test('persists selected theme after reload', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('');
-
     const themeToggle = page.locator('#theme-toggle-btn');
     await themeToggle.click();
+    await themeToggle.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'carbon-dark');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'carbon-dark');
+  });
 
-    const storageValue = await page.evaluate(() => localStorage.getItem('portfolio-theme-preference'));
-    expect(storageValue).not.toBeNull();
-    expect(JSON.parse(storageValue!)).toHaveProperty('mode');
+  test('uses system preference when there is no saved selection', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'blue-dark');
+  });
+
+  test('migrates the previous dark preference to blue-dark', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('');
+    await page.evaluate(() => {
+      localStorage.setItem(
+        'portfolio-theme-preference',
+        JSON.stringify({ mode: 'dark' })
+      );
+    });
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'blue-dark');
+  });
+
+  test('provides a localized theme control on Spanish route', async ({ page }) => {
+    await page.goto('/es/');
+    const themeToggle = page.locator('#theme-toggle-btn');
+    await expect(themeToggle).toBeVisible();
+    await expect(themeToggle).toHaveAttribute('aria-label', /Cambiar tema de color/);
+    await themeToggle.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'blue-dark');
   });
 });

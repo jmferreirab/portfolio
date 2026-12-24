@@ -42,12 +42,13 @@ describe('dark-mode utilities', () => {
       expect(isThemeMode('light')).toBe(true);
     });
 
-    it('should return true for "dark"', () => {
-      expect(isThemeMode('dark')).toBe(true);
+    it('should return true for both dark themes', () => {
+      expect(isThemeMode('blue-dark')).toBe(true);
+      expect(isThemeMode('carbon-dark')).toBe(true);
     });
 
     it('should return false for invalid modes', () => {
-      expect(isThemeMode('blue')).toBe(false);
+      expect(isThemeMode('dark')).toBe(false);
       expect(isThemeMode(null)).toBe(false);
       expect(isThemeMode(undefined)).toBe(false);
       expect(isThemeMode(123)).toBe(false);
@@ -56,9 +57,17 @@ describe('dark-mode utilities', () => {
 
   describe('getSavedPreference', () => {
     it('should return parsed preference when valid JSON is stored', () => {
-      const pref = { mode: 'dark' };
+      const pref = { mode: 'carbon-dark' };
       localStorage.setItem('portfolio-theme-preference', JSON.stringify(pref));
       expect(getSavedPreference()).toEqual(pref);
+    });
+
+    it('maps the previous dark preference to blue-dark', () => {
+      localStorage.setItem(
+        'portfolio-theme-preference',
+        JSON.stringify({ mode: 'dark' })
+      );
+      expect(getSavedPreference()).toEqual({ mode: 'blue-dark' });
     });
 
     it('should return null when storage is empty', () => {
@@ -102,7 +111,7 @@ describe('dark-mode utilities', () => {
         matches: true,
       }));
 
-      expect(getEffectiveTheme()).toBe('dark');
+      expect(getEffectiveTheme()).toBe('blue-dark');
     });
 
     it('should return light when no preference and system prefers light', () => {

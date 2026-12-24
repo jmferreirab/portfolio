@@ -11,11 +11,11 @@ const t = useTranslations(locale);
 
 <section
   id={SECTION_IDS.projects}
-  class="border-t border-gray-200 bg-gray-50 py-16 md:py-24 dark:border-gray-800 dark:bg-gray-900"
+  class="border-t border-subtle bg-surface-muted py-16 md:py-24"
 >
   <div class="mx-auto max-w-3xl px-6">
     <h2
-      class="mb-12 text-3xl font-bold text-gray-900 md:text-4xl dark:text-gray-100"
+      class="mb-12 text-3xl font-bold text-primary md:text-4xl"
     >
       {t.projects.title}
     </h2>
@@ -28,7 +28,7 @@ const t = useTranslations(locale);
         type="button"
         data-project-view-button="cards"
         aria-pressed="false"
-        class="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+        class="rounded-md border border-strong px-4 py-2 text-sm font-medium text-secondary hover:bg-surface-hover"
       >
         {t.projects.cardView}
       </button>
@@ -36,7 +36,7 @@ const t = useTranslations(locale);
         type="button"
         data-project-view-button="showcase"
         aria-pressed="true"
-        class="rounded-md border border-blue-600 bg-blue-600 px-4 py-2 text-sm font-medium text-white dark:border-blue-500 dark:bg-blue-500"
+        class="rounded-md border border-accent-action bg-accent-action px-4 py-2 text-sm font-medium text-on-accent"
       >
         {t.projects.showcaseView}
       </button>
@@ -96,15 +96,11 @@ const t = useTranslations(locale);
       projectViewButtons.forEach((viewButton) => {
         const isSelected = viewButton === button;
         viewButton.setAttribute('aria-pressed', String(isSelected));
-        viewButton.classList.toggle('border-blue-600', isSelected);
-        viewButton.classList.toggle('bg-blue-600', isSelected);
-        viewButton.classList.toggle('text-white', isSelected);
-        viewButton.classList.toggle('dark:border-blue-500', isSelected);
-        viewButton.classList.toggle('dark:bg-blue-500', isSelected);
-        viewButton.classList.toggle('border-gray-300', !isSelected);
-        viewButton.classList.toggle('text-gray-700', !isSelected);
-        viewButton.classList.toggle('dark:border-gray-700', !isSelected);
-        viewButton.classList.toggle('dark:text-gray-300', !isSelected);
+        viewButton.classList.toggle('border-accent-action', isSelected);
+        viewButton.classList.toggle('bg-accent-action', isSelected);
+        viewButton.classList.toggle('text-on-accent', isSelected);
+        viewButton.classList.toggle('border-strong', !isSelected);
+        viewButton.classList.toggle('text-secondary', !isSelected);
       });
     });
   });

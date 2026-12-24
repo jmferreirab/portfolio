@@ -71,7 +71,7 @@ export const ui = {
       rights: 'All rights reserved.',
     },
     common: {
-      themeToggle: 'Switch to dark mode',
+      themeToggle: 'Change color theme',
     },
   },
   es: {
@@ -146,7 +146,7 @@ export const ui = {
       rights: 'Todos los derechos reservados.',
     },
     common: {
-      themeToggle: 'Cambiar al modo oscuro',
+      themeToggle: 'Cambiar tema de color',
     },
   },
 } as const;

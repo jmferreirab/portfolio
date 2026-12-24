@@ -52,18 +52,31 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <!-- Dark mode inline script to prevent white flash on first load -->
+    <!-- Apply the saved color theme before first paint -->
     <script is:inline>
       const STORAGE_KEY = 'portfolio-theme-preference';
-
-      const saved = localStorage.getItem(STORAGE_KEY);
-      const parsed = saved ? JSON.parse(saved) : null;
-      const mode = parsed?.mode;
-      const darkTheme =
-        mode === 'dark' ||
-        (mode === null &&
-          window.matchMedia('(prefers-color-scheme: dark)').matches);
-      if (darkTheme) document.documentElement.classList.add('dark');
+      let mode = null;
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        const preference = saved ? JSON.parse(saved) : null;
+        if (preference?.mode === 'dark') {
+          mode = 'blue-dark';
+        } else if (['light', 'blue-dark', 'carbon-dark'].includes(preference?.mode)) {
+          mode = preference.mode;
+        }
+      } catch {}
+      if (!mode) {
+        mode = window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'blue-dark'
+          : 'light';
+      }
+      const html = document.documentElement;
+      html.dataset.theme = mode;
+      html.style.colorScheme = mode === 'light' ? 'light' : 'dark';
+      document.querySelector('meta[name="theme-color"]')?.setAttribute(
+        'content',
+        mode === 'light' ? '#ffffff' : mode === 'blue-dark' ? '#030712' : '#17191c'
+      );
     </script>
 
     <!-- Recover scroll -->
@@ -81,7 +94,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
     <title>{title}</title>
   </head>
-  <body class="bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+  <body class="bg-surface text-primary">
     <slot />
     <script src="../scripts/initialize.ts"></script>
   </body>
