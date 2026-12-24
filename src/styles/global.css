@@ -50,10 +50,6 @@
   border-color: var(--border-strong);
 }
 
-@utility border-footer {
-  border-color: var(--border-footer);
-}
-
 @utility border-floating {
   border-color: var(--border-floating);
 }
@@ -95,8 +91,7 @@
   --on-accent-overlay: var(--color-gray-950);
   --border-subtle: var(--color-gray-200);
   --border-strong: var(--color-gray-300);
-  --border-footer: var(--color-gray-800);
-  --border-floating: var(--color-gray-900);
+  --border-floating: var(--color-gray-800);
   --border-overlay-control: var(--color-gray-500);
   --overlay-control-hover: var(--color-gray-800);
   --focus-ring: #3b82f6;
@@ -139,8 +134,7 @@ html[data-theme='blue-dark'] {
   --on-accent-overlay: var(--color-gray-950);
   --border-subtle: var(--color-gray-800);
   --border-strong: var(--color-gray-700);
-  --border-footer: var(--color-gray-800);
-  --border-floating: var(--color-gray-700);
+  --border-floating: var(--color-gray-800);
   --border-overlay-control: var(--color-gray-500);
   --overlay-control-hover: var(--color-gray-800);
   --focus-ring: #60a5fa;
@@ -183,8 +177,7 @@ html[data-theme='carbon-dark'] {
   --on-accent-overlay: #111827;
   --border-subtle: #343a42;
   --border-strong: #454d57;
-  --border-footer: #343a42;
-  --border-floating: #454d57;
+  --border-floating: #343a42;
   --border-overlay-control: #454d57;
   --overlay-control-hover: #2b3036;
   --focus-ring: #91baff;
