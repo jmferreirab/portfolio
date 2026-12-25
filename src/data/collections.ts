@@ -47,7 +47,7 @@ export const experienceData: Experience[] = [
 
 export const projectData: Project[] = [
   {
-    image: `${publicBase}orchestration-alt.webp`,
+    image: `${publicBase}1.webp`,
     technologies: ['Python', 'Django', 'JavaScript', 'SQL Server', 'Microsoft Graph', 'Entra ID', 'Distributed Systems'],
     featured: true,
     translations: {
@@ -68,7 +68,7 @@ export const projectData: Project[] = [
     },
   },
   {
-    image: `${publicBase}ers-alt.webp`,
+    image: `${publicBase}2.webp`,
     technologies: ['Python', 'SSIS', 'SQL Server', 'Power BI'],
     featured: true,
     translations: {
@@ -89,7 +89,7 @@ export const projectData: Project[] = [
     },
   },
   {
-    image: `${publicBase}media-explorer-alt.webp`,
+    image: `${publicBase}3.webp`,
     technologies: ['Astro', 'TypeScript', 'IndexedDB', 'Service Workers', 'File System Access API', 'Vitest', 'Playwright'],
     featured: true,
     translations: {
