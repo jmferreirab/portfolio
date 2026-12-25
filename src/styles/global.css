@@ -25,11 +25,6 @@
   --color-accent-strong: var(--accent-strong);
   --color-on-accent: var(--on-accent);
   --color-on-accent-action: var(--on-accent-action);
-  --color-accent-overlay: var(--accent-overlay);
-  --color-on-accent-overlay: var(--on-accent-overlay);
-  --color-overlay-control-hover: var(--overlay-control-hover);
-  --color-overlay-muted: var(--text-overlay-muted);
-  --color-overlay-label: var(--text-overlay-control);
   --color-focus-ring: var(--focus-ring);
   --color-overlay-mobile: var(--overlay-mobile);
   --color-overlay-dialog: var(--overlay-dialog);
@@ -53,10 +48,6 @@
   border-color: var(--border-floating);
 }
 
-@utility border-overlay-control {
-  border-color: var(--border-overlay-control);
-}
-
 :root {
   color-scheme: light;
   --surface: var(--color-white);
@@ -72,8 +63,6 @@
   --text-hover: var(--color-gray-900);
   --text-inverse-muted: var(--color-gray-300);
   --text-inverse: var(--color-white);
-  --text-overlay-muted: var(--color-gray-500);
-  --text-overlay-control: var(--color-gray-200);
   --accent: var(--color-blue-600);
   --accent-action: var(--color-blue-600);
   --accent-action-hover: var(--color-blue-700);
@@ -83,15 +72,11 @@
   --accent-hover: var(--color-blue-700);
   --accent-soft: var(--color-blue-50);
   --accent-strong: var(--color-blue-700);
-  --accent-overlay: var(--color-blue-400);
   --on-accent: var(--color-white);
   --on-accent-action: var(--color-white);
-  --on-accent-overlay: var(--color-gray-950);
   --border-subtle: var(--color-gray-200);
   --border-strong: var(--color-gray-300);
   --border-floating: var(--color-gray-800);
-  --border-overlay-control: var(--color-gray-500);
-  --overlay-control-hover: var(--color-gray-800);
   --focus-ring: #3b82f6;
   --overlay-mobile: rgb(0 0 0 / 0.5);
   --overlay-dialog: color-mix(in oklab, var(--color-slate-900) 55%, transparent);
@@ -114,8 +99,6 @@ html[data-theme='blue-dark'] {
   --text-hover: var(--color-gray-200);
   --text-inverse-muted: var(--color-gray-400);
   --text-inverse: var(--color-gray-100);
-  --text-overlay-muted: var(--color-gray-500);
-  --text-overlay-control: var(--color-gray-200);
   --accent: var(--color-blue-400);
   --accent-action: var(--color-blue-600);
   --accent-action-hover: var(--color-blue-700);
@@ -125,15 +108,11 @@ html[data-theme='blue-dark'] {
   --accent-hover: var(--color-blue-300);
   --accent-soft: var(--color-blue-950);
   --accent-strong: var(--color-blue-300);
-  --accent-overlay: var(--color-blue-400);
   --on-accent: var(--color-gray-950);
   --on-accent-action: var(--color-white);
-  --on-accent-overlay: var(--color-gray-950);
   --border-subtle: var(--color-gray-800);
   --border-strong: var(--color-gray-700);
   --border-floating: var(--color-gray-800);
-  --border-overlay-control: var(--color-gray-500);
-  --overlay-control-hover: var(--color-gray-800);
   --focus-ring: #60a5fa;
   --overlay-mobile: rgb(0 0 0 / 0.5);
   --overlay-dialog: color-mix(in oklab, var(--color-slate-950) 80%, transparent);
@@ -156,8 +135,6 @@ html[data-theme='carbon-dark'] {
   --text-hover: #f2f4f7;
   --text-inverse-muted: #929ba6;
   --text-inverse: #f2f4f7;
-  --text-overlay-muted: #77818c;
-  --text-overlay-control: #c2c8d0;
   --accent: #78aaff;
   --accent-action: #78aaff;
   --accent-action-hover: #6395e8;
@@ -167,15 +144,11 @@ html[data-theme='carbon-dark'] {
   --accent-hover: #a0c2ff;
   --accent-soft: #26364d;
   --accent-strong: #c6dcff;
-  --accent-overlay: #78aaff;
   --on-accent: #111827;
   --on-accent-action: #111827;
-  --on-accent-overlay: #111827;
   --border-subtle: #343a42;
   --border-strong: #454d57;
   --border-floating: #343a42;
-  --border-overlay-control: #454d57;
-  --overlay-control-hover: #2b3036;
   --focus-ring: #91baff;
   --overlay-mobile: rgb(0 0 0 / 0.58);
   --overlay-dialog: rgb(10 12 15 / 0.78);
