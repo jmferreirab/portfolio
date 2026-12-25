@@ -30,8 +30,7 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
             class:list={[
               'relative flex min-h-10 flex-1 items-center justify-center overflow-hidden border-r border-strong text-xs text-muted last:border-r-0 hover:bg-surface-hover',
               {
-                'bg-accent-soft text-accent-strong':
-                  index === 0,
+                'bg-accent-soft text-accent-strong': index === 0,
               },
             ]}
           >
@@ -52,14 +51,12 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
           return (
             <article
               data-project-slide
-              data-project-title={trans.title}
-              data-project-image={project.image}
               hidden={index !== 0}
               class="overflow-hidden border border-strong bg-surface-raised"
             >
               <button
                 type="button"
-                data-open-project
+                data-open-project-lightbox={index}
                 aria-label={`${t.projects.openDetails}: ${trans.title}`}
                 class="block w-full text-left focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-focus-ring"
               >
@@ -138,98 +135,12 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
                   </button>
                 </div>
               </div>
-
-              <div data-project-details hidden>
-                <section class="mb-6">
-                  <h3 class="mb-2 text-sm font-semibold tracking-wide text-accent-strong uppercase">
-                    {t.projects.problem}
-                  </h3>
-                  <p class="leading-relaxed text-secondary">
-                    {trans.problem}
-                  </p>
-                </section>
-                <section class="mb-6">
-                  <h3 class="mb-2 text-sm font-semibold tracking-wide text-accent-strong uppercase">
-                    {t.projects.solution}
-                  </h3>
-                  <p class="leading-relaxed text-secondary">
-                    {trans.solution}
-                  </p>
-                </section>
-                {trans.result && (
-                  <section class="mb-6">
-                    <h3 class="mb-2 text-sm font-semibold tracking-wide text-accent-strong uppercase">
-                      {t.projects.result}
-                    </h3>
-                    <p class="leading-relaxed text-secondary">
-                      {trans.result}
-                    </p>
-                  </section>
-                )}
-                <section class="mb-6">
-                  <div class="flex flex-wrap gap-2">
-                    {project.technologies.map((technology) => (
-                      <span class="inline-flex rounded bg-accent-showcase-soft px-3 py-1 text-xs font-medium text-accent-strong">
-                        {technology}
-                      </span>
-                    ))}
-                  </div>
-                </section>
-                <div class="mt-7">
-                  <ProjectLinks
-                    repository={project.repository}
-                    demo={project.demo}
-                    locale={locale}
-                  />
-                </div>
-              </div>
             </article>
           );
         })
       }
     </div>
   </div>
-
-  <dialog
-    data-project-dialog
-    aria-label={t.projects.openDetails}
-    class="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-transparent p-0 text-primary backdrop:bg-overlay-dialog backdrop:backdrop-blur-sm"
-  >
-    <button
-      type="button"
-      data-close-project
-      aria-label={t.projects.closeDetails}
-      class="fixed top-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-strong bg-surface-raised text-2xl leading-none text-primary hover:bg-surface-hover"
-      >×</button
-    >
-    <div
-      data-dialog-layout
-      class="mx-auto flex min-h-full max-w-4xl flex-col px-6"
-    >
-      <div
-        class="my-auto flex w-full flex-col items-center overflow-hidden border border-strong bg-surface-raised shadow-dialog"
-      >
-        <div
-          class="flex h-64 w-full shrink-0 items-center justify-center bg-surface-raised"
-        >
-          <img
-            data-dialog-image
-            src=""
-            alt=""
-            class="block h-full w-full object-contain"
-          />
-        </div>
-        <div class="w-full px-5 py-5 text-left md:px-7 md:py-6">
-          <h2
-            data-dialog-title
-            class="mb-7 text-2xl font-bold text-primary md:text-3xl"
-          >
-          </h2>
-          <div data-dialog-details></div>
-        </div>
-      </div>
-    </div>
-  </dialog>
 </div>
 
 <style>
@@ -253,29 +164,12 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
         '[data-project-index-button]'
       )
     );
-    const dialog = showcase.querySelector<HTMLDialogElement>(
-      '[data-project-dialog]'
-    );
-    const dialogImage = showcase.querySelector<HTMLImageElement>(
-      '[data-dialog-image]'
-    );
-    const dialogTitle = showcase.querySelector<HTMLElement>(
-      '[data-dialog-title]'
-    );
-    const dialogDetails = showcase.querySelector<HTMLElement>(
-      '[data-dialog-details]'
-    );
-    const closeButton = showcase.querySelector<HTMLButtonElement>(
-      '[data-close-project]'
-    );
     const duration = 20000;
     let activeIndex = 0;
     let remaining = duration;
     let startedAt = 0;
     let timer: number | undefined;
     let isPaused = false;
-    let isOpeningDialog = false;
-    let returnFocus: HTMLElement | null = null;
 
     const updateRailProgress = (progress: number) => {
       indexButtons.forEach((button, index) => {
@@ -298,13 +192,7 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
 
     const startTimer = () => {
       stopTimer();
-      if (
-        isPaused ||
-        document.hidden ||
-        showcase.closest('[hidden]') ||
-        dialog?.open
-      )
-        return;
+      if (isPaused || document.hidden || showcase.closest('[hidden]')) return;
       startedAt = Date.now();
       timer = window.setInterval(() => {
         const elapsed = Date.now() - startedAt;
@@ -358,66 +246,8 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
       slide
         .querySelector('[data-next-project]')
         ?.addEventListener('click', () => setActive(index + 1));
-      slide
-        .querySelector('[data-open-project]')
-        ?.addEventListener('click', async () => {
-          if (
-            !dialog ||
-            !dialogImage ||
-            !dialogTitle ||
-            !dialogDetails ||
-            isOpeningDialog
-          )
-            return;
-          isOpeningDialog = true;
-          pauseTimer();
-          returnFocus =
-            document.activeElement instanceof HTMLElement
-              ? document.activeElement
-              : null;
-          // Clearing the old source prevents the previous project's image from
-          // remaining visible while the selected source is decoded.
-          dialogImage.removeAttribute('src');
-          dialogImage.src = slide.dataset.projectImage ?? '';
-          dialogImage.alt = slide.dataset.projectTitle ?? '';
-          dialogTitle.textContent = slide.dataset.projectTitle ?? '';
-          dialog.setAttribute('aria-label', slide.dataset.projectTitle ?? '');
-          const details = slide.querySelector<HTMLElement>(
-            '[data-project-details]'
-          );
-          dialogDetails.replaceChildren(
-            ...(details ? Array.from(details.cloneNode(true).childNodes) : [])
-          );
-          try {
-            try {
-              await dialogImage.decode();
-            } catch {
-              // Show the dialog even if an image cannot be decoded.
-            }
-            dialog.showModal();
-            closeButton?.focus();
-          } finally {
-            isOpeningDialog = false;
-          }
-        });
     });
 
-    closeButton?.addEventListener('click', () => dialog?.close());
-    dialog?.addEventListener('click', (event) => {
-      if (
-        event.target === dialog ||
-        (event.target instanceof HTMLElement &&
-          event.target.hasAttribute('data-dialog-layout'))
-      ) {
-        dialog.close();
-      }
-    });
-    dialog?.addEventListener('close', () => {
-      if (dialogDetails) dialogDetails.replaceChildren();
-      returnFocus?.focus();
-      returnFocus = null;
-      resumeTimer();
-    });
     showcase.addEventListener('pointerenter', pauseTimer);
     showcase.addEventListener('pointerleave', resumeTimer);
     showcase.addEventListener('focusin', pauseTimer);
@@ -427,7 +257,6 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
       }, 0)
     );
     showcase.addEventListener('keydown', (event) => {
-      if (dialog?.open) return;
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
         setActive(activeIndex - 1);
@@ -442,6 +271,8 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
     );
     window.addEventListener('project-showcase:activate', resumeTimer);
     window.addEventListener('project-showcase:deactivate', pauseTimer);
+    window.addEventListener('project-lightbox:open', pauseTimer);
+    window.addEventListener('project-lightbox:close', resumeTimer);
     if (!showcase.closest('[hidden]')) resumeTimer();
   }
 </script>

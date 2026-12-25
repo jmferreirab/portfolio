@@ -6,6 +6,7 @@ import ProjectCard from './ProjectCard.astro';
 import ProjectAccordionCard from './ProjectAccordionCard.astro';
 import ProjectMinimalCard from './ProjectMinimalCard.astro';
 import ProjectShowcase from './ProjectShowcase.astro';
+import ProjectLightbox from './ProjectLightbox.astro';
 
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const t = useTranslations(locale);
@@ -17,7 +18,7 @@ const t = useTranslations(locale);
 >
   <div
     data-project-view-layout
-    class="mx-auto max-w-6xl px-6"
+    class="mx-auto max-w-7xl px-6"
   >
     <h2
       class="mb-12 text-3xl font-bold text-primary md:text-4xl"
@@ -65,16 +66,18 @@ const t = useTranslations(locale);
 
     <div
       data-project-view="minimal"
-      class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,11.875rem),1fr))] gap-6 md:gap-8"
+      class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,20.875rem),1fr))] gap-6 md:gap-8"
     >
       {
-        projectData.map((project) => {
+        projectData.map((project, index) => {
           const trans = project.translations[locale];
           return (
             <ProjectMinimalCard
               title={trans.title}
               summary={trans.summary}
               image={project.image}
+              index={index}
+              openLabel={t.projects.openDetails}
             />
           );
         })
@@ -126,6 +129,7 @@ const t = useTranslations(locale);
     <div data-project-view="showcase" class="mx-auto max-w-3xl" hidden>
       <ProjectShowcase projects={projectData} locale={locale} />
     </div>
+    <ProjectLightbox projects={projectData} locale={locale} />
   </div>
 </section>
 
@@ -172,7 +176,7 @@ const t = useTranslations(locale);
     button.addEventListener('click', () => {
       const selectedView = button.dataset.projectViewButton;
       const usesWideLayout = selectedView === 'minimal' || selectedView === 'cards';
-      projectViewLayout?.classList.toggle('max-w-6xl', usesWideLayout);
+      projectViewLayout?.classList.toggle('max-w-7xl', usesWideLayout);
       projectViewLayout?.classList.toggle('max-w-3xl', !usesWideLayout);
 
       projectViews.forEach((view) => {

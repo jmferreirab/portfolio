@@ -1,0 +1,184 @@
+---
+import type { Project } from '../data/types';
+import { useTranslations, type Locale } from '../i18n/ui';
+import ProjectLinks from './ProjectLinks.astro';
+
+interface Props {
+  projects: Project[];
+  locale: Locale;
+}
+
+const { projects, locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<div data-project-lightbox-source hidden>
+  {
+    projects.map((project, index) => {
+      const trans = project.translations[locale];
+      return (
+        <article
+          data-project-lightbox-template={index}
+          data-project-title={trans.title}
+          data-project-image={project.image}
+        >
+          <section class="mb-6">
+            <h3 class="mb-2 text-sm font-semibold tracking-wide text-accent-strong uppercase">
+              {t.projects.problem}
+            </h3>
+            <p class="leading-relaxed text-secondary">{trans.problem}</p>
+          </section>
+          <section class="mb-6">
+            <h3 class="mb-2 text-sm font-semibold tracking-wide text-accent-strong uppercase">
+              {t.projects.solution}
+            </h3>
+            <p class="leading-relaxed text-secondary">{trans.solution}</p>
+          </section>
+          {trans.result && (
+            <section class="mb-6">
+              <h3 class="mb-2 text-sm font-semibold tracking-wide text-accent-strong uppercase">
+                {t.projects.result}
+              </h3>
+              <p class="leading-relaxed text-secondary">{trans.result}</p>
+            </section>
+          )}
+          <section class="mb-6">
+            <div class="flex flex-wrap gap-2">
+              {project.technologies.map((technology) => (
+                <span class="inline-flex rounded bg-accent-showcase-soft px-3 py-1 text-xs font-medium text-accent-strong">
+                  {technology}
+                </span>
+              ))}
+            </div>
+          </section>
+          <div class="mt-7">
+            <ProjectLinks
+              repository={project.repository}
+              demo={project.demo}
+              locale={locale}
+            />
+          </div>
+        </article>
+      );
+    })
+  }
+</div>
+
+<dialog
+  data-project-lightbox
+  aria-label={t.projects.openDetails}
+  class="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-transparent p-0 text-primary backdrop:bg-overlay-dialog backdrop:backdrop-blur-sm"
+>
+  <button
+    type="button"
+    data-close-project-lightbox
+    aria-label={t.projects.closeDetails}
+    class="fixed top-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-strong bg-surface-raised text-2xl leading-none text-primary hover:bg-surface-hover"
+    >×</button
+  >
+  <div
+    data-project-lightbox-layout
+    class="mx-auto flex min-h-full max-w-4xl flex-col px-6"
+  >
+    <div
+      class="my-auto flex w-full flex-col items-center overflow-hidden border border-strong bg-surface-raised shadow-dialog"
+    >
+      <div
+        class="flex h-64 w-full shrink-0 items-center justify-center bg-surface-raised"
+      >
+        <img
+          data-project-lightbox-image
+          src=""
+          alt=""
+          class="block h-full w-full object-contain"
+        />
+      </div>
+      <div class="w-full px-5 py-5 text-left md:px-7 md:py-6">
+        <h2
+          data-project-lightbox-title
+          class="mb-7 text-2xl font-bold text-primary md:text-3xl"
+        >
+        </h2>
+        <div data-project-lightbox-details></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const lightbox = document.querySelector<HTMLDialogElement>(
+    '[data-project-lightbox]'
+  );
+  const source = document.querySelector<HTMLElement>(
+    '[data-project-lightbox-source]'
+  );
+  const image = lightbox?.querySelector<HTMLImageElement>(
+    '[data-project-lightbox-image]'
+  );
+  const title = lightbox?.querySelector<HTMLElement>(
+    '[data-project-lightbox-title]'
+  );
+  const details = lightbox?.querySelector<HTMLElement>(
+    '[data-project-lightbox-details]'
+  );
+  const closeButton = lightbox?.querySelector<HTMLButtonElement>(
+    '[data-close-project-lightbox]'
+  );
+  let returnFocus: HTMLElement | null = null;
+  let isOpening = false;
+
+  const openLightbox = async (index: number, trigger: HTMLElement) => {
+    const template = source?.querySelector<HTMLElement>(
+      `[data-project-lightbox-template="${index}"]`
+    );
+    if (!lightbox || !image || !title || !details || !template || isOpening) {
+      return;
+    }
+    isOpening = true;
+    returnFocus = trigger;
+    image.removeAttribute('src');
+    image.src = template.dataset.projectImage ?? '';
+    image.alt = template.dataset.projectTitle ?? '';
+    title.textContent = template.dataset.projectTitle ?? '';
+    lightbox.setAttribute('aria-label', template.dataset.projectTitle ?? '');
+    details.replaceChildren(...Array.from(template.cloneNode(true).childNodes));
+    try {
+      try {
+        await image.decode();
+      } catch {
+        // The dialog can still show project details if its image fails.
+      }
+      lightbox.showModal();
+      window.dispatchEvent(new Event('project-lightbox:open'));
+      closeButton?.focus();
+    } finally {
+      isOpening = false;
+    }
+  };
+
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-open-project-lightbox]')
+    .forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const index = Number(trigger.dataset.openProjectLightbox);
+        if (Number.isInteger(index)) openLightbox(index, trigger);
+      });
+    });
+
+  closeButton?.addEventListener('click', () => lightbox?.close());
+  lightbox?.addEventListener('click', (event) => {
+    if (
+      event.target === lightbox ||
+      (event.target instanceof HTMLElement &&
+        event.target.hasAttribute('data-project-lightbox-layout'))
+    ) {
+      lightbox.close();
+    }
+  });
+  lightbox?.addEventListener('close', () => {
+    details?.replaceChildren();
+    returnFocus?.focus();
+    returnFocus = null;
+    window.dispatchEvent(new Event('project-lightbox:close'));
+  });
+</script>
