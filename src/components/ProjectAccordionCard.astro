@@ -1,0 +1,166 @@
+---
+import { useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  id: string;
+  title: string;
+  image: string;
+  problem: string;
+  solution: string;
+  result?: string;
+  technologies: string[];
+  repository?: string;
+  demo?: string;
+}
+
+const {
+  id,
+  title,
+  image,
+  problem,
+  solution,
+  result,
+  technologies,
+  repository,
+  demo,
+} = Astro.props;
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const t = useTranslations(locale);
+const panelId = `project-panel-${id}`;
+---
+
+<article
+  data-project-accordion-item
+  data-open="false"
+  class="group flex flex-col gap-3"
+>
+  <button
+    type="button"
+    data-project-trigger
+    aria-expanded="false"
+    aria-controls={panelId}
+    class="flex w-full items-center justify-between border-b-2 border-strong bg-transparent px-5 py-5 text-left transition-colors hover:border-accent md:px-6"
+  >
+    <h3 class="min-w-0 text-lg font-bold text-primary transition-colors group-hover:text-accent-hover md:text-xl">
+      {title}
+    </h3>
+    <span class="ml-4 flex h-10 w-10 shrink-0 items-center justify-center">
+      <svg
+        data-project-icon
+        aria-hidden="true"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        class="h-5 w-5 transition-transform duration-300 ease-out motion-reduce:transition-none"
+      >
+        <path
+          d="M5 7.5L10 12.5L15 7.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </span>
+  </button>
+
+  <div
+    id={panelId}
+    data-project-panel
+    class="project-accordion-panel is-closed"
+    inert
+  >
+    <div class="overflow-hidden shadow-sm">
+      <div class="px-5 pt-0 pb-6 md:px-6">
+        <img
+          src={image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="mb-5 block aspect-video max-h-75 w-full rounded-lg object-cover"
+        />
+        <div class="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <section>
+            <h4 class="mb-2 font-semibold text-primary">{t.projects.problem}</h4>
+            <p class="leading-relaxed text-secondary">{problem}</p>
+          </section>
+          <section>
+            <h4 class="mb-2 font-semibold text-primary">{t.projects.solution}</h4>
+            <p class="leading-relaxed text-secondary">{solution}</p>
+          </section>
+        </div>
+
+        {
+          result && (
+            <section class="mb-6">
+              <h4 class="mb-2 font-semibold text-primary">{t.projects.result}</h4>
+              <p class="leading-relaxed text-secondary">{result}</p>
+            </section>
+          )
+        }
+
+        <section class="mb-4">
+          <h4 class="mb-2 text-sm font-semibold text-accent-strong">{t.projects.stack}</h4>
+          <div class="flex flex-wrap gap-2">
+            {technologies.map((tech) => (
+              <span class="inline-flex rounded bg-accent-soft px-3 py-1 text-sm font-medium text-accent-strong">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        {
+          (repository || demo) && (
+            <div class="flex flex-wrap gap-4 border-t border-strong pt-4">
+              {repository && (
+                <a
+                  href={repository}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-accent transition-colors hover:text-accent-hover"
+                >
+                  {t.projects.repository} →
+                </a>
+              )}
+              {demo && (
+                <a
+                  href={demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-accent transition-colors hover:text-accent-hover"
+                >
+                  {t.projects.demo} →
+                </a>
+              )}
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-accordion-panel {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition:
+      max-height 300ms cubic-bezier(0, 0, 0.3, 1),
+      opacity 300ms ease,
+      transform 300ms ease;
+  }
+
+  .project-accordion-panel.is-open {
+    max-height: 2000px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-accordion-panel {
+      transition: none;
+    }
+  }
+</style>
