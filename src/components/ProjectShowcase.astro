@@ -65,8 +65,8 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
               >
                 <img
                   src={project.image}
-                  alt=""
-                  loading={index === 0 ? 'eager' : 'lazy'}
+                  alt={trans.title}
+                  loading="eager"
                   decoding="async"
                   class="mx-auto block h-auto max-h-64 w-full bg-white object-contain"
                 />
@@ -209,12 +209,16 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
       <div
         class="my-auto flex w-full flex-col items-center overflow-hidden border border-strong bg-surface-raised shadow-dialog"
       >
-        <img
-          data-dialog-image
-          src=""
-          alt=""
-          class="mx-auto block h-auto max-h-64 max-w-full bg-surface-raised object-contain"
-        />
+        <div
+          class="flex h-64 w-full shrink-0 items-center justify-center bg-surface-raised"
+        >
+          <img
+            data-dialog-image
+            src=""
+            alt=""
+            class="block h-full w-full object-contain"
+          />
+        </div>
         <div class="w-full px-5 py-5 text-left md:px-7 md:py-6">
           <h2
             data-dialog-title
@@ -270,6 +274,7 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
     let startedAt = 0;
     let timer: number | undefined;
     let isPaused = false;
+    let isOpeningDialog = false;
     let returnFocus: HTMLElement | null = null;
 
     const updateRailProgress = (progress: number) => {
@@ -355,12 +360,24 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
         ?.addEventListener('click', () => setActive(index + 1));
       slide
         .querySelector('[data-open-project]')
-        ?.addEventListener('click', () => {
-          if (!dialog || !dialogImage || !dialogTitle || !dialogDetails) return;
+        ?.addEventListener('click', async () => {
+          if (
+            !dialog ||
+            !dialogImage ||
+            !dialogTitle ||
+            !dialogDetails ||
+            isOpeningDialog
+          )
+            return;
+          isOpeningDialog = true;
+          pauseTimer();
           returnFocus =
             document.activeElement instanceof HTMLElement
               ? document.activeElement
               : null;
+          // Clearing the old source prevents the previous project's image from
+          // remaining visible while the selected source is decoded.
+          dialogImage.removeAttribute('src');
           dialogImage.src = slide.dataset.projectImage ?? '';
           dialogImage.alt = slide.dataset.projectTitle ?? '';
           dialogTitle.textContent = slide.dataset.projectTitle ?? '';
@@ -371,9 +388,17 @@ const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
           dialogDetails.replaceChildren(
             ...(details ? Array.from(details.cloneNode(true).childNodes) : [])
           );
-          dialog.showModal();
-          closeButton?.focus();
-          pauseTimer();
+          try {
+            try {
+              await dialogImage.decode();
+            } catch {
+              // Show the dialog even if an image cannot be decoded.
+            }
+            dialog.showModal();
+            closeButton?.focus();
+          } finally {
+            isOpeningDialog = false;
+          }
         });
     });
 
