@@ -1,5 +1,7 @@
 import type { Experience, Project } from './types';
 
+const publicBase = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+
 export const experienceData: Experience[] = [
   {
     company: 'Teleperformance',
@@ -45,7 +47,7 @@ export const experienceData: Experience[] = [
 
 export const projectData: Project[] = [
   {
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+    image: `${publicBase}orchestration-alt.webp`,
     technologies: ['Python', 'Django', 'JavaScript', 'SQL Server', 'Microsoft Graph', 'Entra ID', 'Distributed Systems'],
     featured: true,
     translations: {
@@ -66,7 +68,7 @@ export const projectData: Project[] = [
     },
   },
   {
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+    image: `${publicBase}ers-alt.webp`,
     technologies: ['Python', 'SSIS', 'SQL Server', 'Power BI'],
     featured: true,
     translations: {
@@ -74,7 +76,7 @@ export const projectData: Project[] = [
         title: 'Automated email reporting system',
         summary: 'Enterprise-wide automated KPI reporting system',
         problem: 'Manual KPI report generation was time-consuming and error-prone. Stakeholders expected these reports on a regular basis, and the manual process was not sustainable.',
-        solution: 'Built a reporting system using Python and SSIS that extracts data from multiple sources, performs aggregations and transformations, and automatically sends formatted reports via email.',
+        solution: 'Built a reporting system   using Python and SSIS that extracts data from multiple sources, performs aggregations and transformations, and automatically sends formatted reports via email.',
         result: 'Automated 6 company-wide KPI reporting projects, ensuring the delivery of accurate reports on time. Each project saved approximately 40+ hours per month of work.',
       },
       es: {
@@ -87,7 +89,7 @@ export const projectData: Project[] = [
     },
   },
   {
-    image: 'https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=1200&q=80',
+    image: `${publicBase}media-explorer-alt.webp`,
     technologies: ['Astro', 'TypeScript', 'IndexedDB', 'Service Workers', 'File System Access API', 'Vitest', 'Playwright'],
     featured: true,
     translations: {
