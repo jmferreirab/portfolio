@@ -9,7 +9,7 @@ const currentYear = new Date().getFullYear();
 ---
 
 <footer
-  class="relative border-t border-floating bg-surface-footer py-12 text-footer-muted"
+  class="relative border-t border-floating bg-surface-inverse py-12 text-inverse-muted"
 >
   <a
     href="#"
@@ -21,7 +21,7 @@ const currentYear = new Date().getFullYear();
   <div class="mx-auto max-w-3xl px-6">
     <div class="mb-8 grid grid-cols-1 gap-8 md:grid-cols-2">
       <div>
-        <h3 class="mb-4 font-bold text-footer-strong">
+        <h3 class="mb-4 font-bold text-inverse">
           {site.name}
         </h3>
         <p class="text-sm leading-relaxed">
@@ -29,35 +29,35 @@ const currentYear = new Date().getFullYear();
         </p>
       </div>
       <div>
-        <h3 class="mb-4 font-bold text-footer-strong">
+        <h3 class="mb-4 font-bold text-inverse">
           {t.footer.quickLinks}
         </h3>
         <ul class="space-y-2 text-sm">
           <li>
             <a
               href="#about"
-              class="transition-colors hover:text-footer-hover"
+              class="transition-colors hover:text-inverse"
               >{t.nav.about}</a
             >
           </li>
           <li>
             <a
               href="#experience"
-              class="transition-colors hover:text-footer-hover"
+              class="transition-colors hover:text-inverse"
               >{t.nav.experience}</a
             >
           </li>
           <li>
             <a
               href="#work"
-              class="transition-colors hover:text-footer-hover"
+              class="transition-colors hover:text-inverse"
               >{t.nav.work}</a
             >
           </li>
           <li>
             <a
               href="#contact"
-              class="transition-colors hover:text-footer-hover"
+              class="transition-colors hover:text-inverse"
               >{t.nav.contact}</a
             >
           </li>
@@ -76,7 +76,7 @@ const currentYear = new Date().getFullYear();
           href={site.github}
           target="_blank"
           rel="noopener noreferrer"
-          class="transition-colors hover:text-footer-hover"
+          class="transition-colors hover:text-inverse"
         >
           GitHub
         </a>
@@ -84,13 +84,13 @@ const currentYear = new Date().getFullYear();
           href={site.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          class="transition-colors hover:text-footer-hover"
+          class="transition-colors hover:text-inverse"
         >
           LinkedIn
         </a>
         <a
           href={`mailto:${site.email}`}
-          class="transition-colors hover:text-footer-hover"
+          class="transition-colors hover:text-inverse"
         >
           Email
         </a>
