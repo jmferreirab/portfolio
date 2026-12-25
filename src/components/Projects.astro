@@ -102,7 +102,7 @@ const t = useTranslations(locale);
     </div>
     <div
       data-project-view="cards"
-      class="mx-auto grid max-w-3xl grid-cols-1 gap-8 xl:grid-cols-2"
+      class="mx-auto grid grid-cols-1 gap-8 xl:grid-cols-2"
       hidden
     >
       {
@@ -171,8 +171,9 @@ const t = useTranslations(locale);
   projectViewButtons.forEach((button) => {
     button.addEventListener('click', () => {
       const selectedView = button.dataset.projectViewButton;
-      projectViewLayout?.classList.toggle('max-w-6xl', selectedView === 'minimal');
-      projectViewLayout?.classList.toggle('max-w-3xl', selectedView !== 'minimal');
+      const usesWideLayout = selectedView === 'minimal' || selectedView === 'cards';
+      projectViewLayout?.classList.toggle('max-w-6xl', usesWideLayout);
+      projectViewLayout?.classList.toggle('max-w-3xl', !usesWideLayout);
 
       projectViews.forEach((view) => {
         view.hidden = view.dataset.projectView !== selectedView;
