@@ -36,7 +36,7 @@ const t = useTranslations(locale);
         type="button"
         data-project-view-button="showcase"
         aria-pressed="true"
-        class="rounded-md border border-accent-selected bg-accent-selected px-4 py-2 text-sm font-medium text-on-accent-action"
+        class="rounded-md border border-accent bg-accent px-4 py-2 text-sm font-medium text-on-accent hover:bg-accent-hover"
       >
         {t.projects.showcaseView}
       </button>
@@ -96,11 +96,13 @@ const t = useTranslations(locale);
       projectViewButtons.forEach((viewButton) => {
         const isSelected = viewButton === button;
         viewButton.setAttribute('aria-pressed', String(isSelected));
-        viewButton.classList.toggle('border-accent-selected', isSelected);
-        viewButton.classList.toggle('bg-accent-selected', isSelected);
-        viewButton.classList.toggle('text-on-accent-action', isSelected);
+        viewButton.classList.toggle('border-accent', isSelected);
+        viewButton.classList.toggle('bg-accent', isSelected);
+        viewButton.classList.toggle('text-on-accent', isSelected);
         viewButton.classList.toggle('border-strong', !isSelected);
         viewButton.classList.toggle('text-secondary', !isSelected);
+        viewButton.classList.toggle('hover:bg-accent-hover', isSelected);
+        viewButton.classList.toggle('hover:bg-surface-hover', !isSelected);
       });
     });
   });

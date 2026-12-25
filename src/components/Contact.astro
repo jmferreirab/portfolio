@@ -23,7 +23,7 @@ const t = useTranslations((Astro.currentLocale ?? 'en') as Locale);
     <div class="flex flex-col items-center justify-center gap-6 md:flex-row">
       <a
         href={`mailto:${site.email}`}
-        class="inline-flex items-center gap-2 rounded bg-accent-action px-6 py-3 font-medium text-on-accent-action transition-colors hover:bg-accent-action-hover"
+        class="inline-flex items-center gap-2 rounded bg-accent px-6 py-3 font-medium text-on-accent transition-colors hover:bg-accent-hover"
       >
         {t.contact.email}
       </a>
