@@ -10,7 +10,6 @@
   --color-primary: var(--text-primary);
   --color-secondary: var(--text-secondary);
   --color-muted: var(--text-muted);
-  --color-disabled: var(--text-disabled);
   --color-hover: var(--text-hover);
   --color-inverse-muted: var(--text-inverse-muted);
   --color-inverse: var(--text-inverse);
@@ -55,7 +54,6 @@
   --text-primary: var(--color-gray-900);
   --text-secondary: var(--color-gray-700);
   --text-muted: var(--color-gray-500);
-  --text-disabled: var(--color-gray-400);
   --text-hover: var(--color-gray-900);
   --text-inverse-muted: var(--color-gray-300);
   --text-inverse: var(--color-white);
@@ -87,7 +85,6 @@ html[data-theme='blue-dark'] {
   --text-primary: var(--color-gray-100);
   --text-secondary: var(--color-gray-300);
   --text-muted: var(--color-gray-400);
-  --text-disabled: var(--color-gray-500);
   --text-hover: var(--color-gray-200);
   --text-inverse-muted: var(--color-gray-400);
   --text-inverse: var(--color-gray-100);
@@ -119,7 +116,6 @@ html[data-theme='carbon-dark'] {
   --text-primary: #f2f4f7;
   --text-secondary: #c2c8d0;
   --text-muted: #929ba6;
-  --text-disabled: #77818c;
   --text-hover: #f2f4f7;
   --text-inverse-muted: #929ba6;
   --text-inverse: #f2f4f7;
