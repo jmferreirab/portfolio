@@ -3,6 +3,7 @@ import { projectData } from '../data/collections';
 import { useTranslations, type Locale } from '../i18n/ui';
 import { SECTION_IDS } from '../constants/navigation';
 import ProjectCard from './ProjectCard.astro';
+import ProjectMinimalCard from './ProjectMinimalCard.astro';
 import ProjectShowcase from './ProjectShowcase.astro';
 
 const locale = (Astro.currentLocale ?? 'en') as Locale;
@@ -13,7 +14,10 @@ const t = useTranslations(locale);
   id={SECTION_IDS.projects}
   class="border-t border-subtle bg-surface-muted py-16 md:py-24"
 >
-  <div class="mx-auto max-w-3xl px-6">
+  <div
+    data-project-view-layout
+    class="mx-auto max-w-6xl px-6"
+  >
     <h2
       class="mb-12 text-3xl font-bold text-primary md:text-4xl"
     >
@@ -26,6 +30,14 @@ const t = useTranslations(locale);
     >
       <button
         type="button"
+        data-project-view-button="minimal"
+        aria-pressed="true"
+        class="rounded-md border border-accent bg-accent px-4 py-2 text-sm font-medium text-on-accent hover:bg-accent-hover"
+      >
+        {t.projects.minimalView}
+      </button>
+      <button
+        type="button"
         data-project-view-button="cards"
         aria-pressed="false"
         class="rounded-md border border-strong px-4 py-2 text-sm font-medium text-secondary hover:bg-surface-hover"
@@ -35,16 +47,33 @@ const t = useTranslations(locale);
       <button
         type="button"
         data-project-view-button="showcase"
-        aria-pressed="true"
-        class="rounded-md border border-accent bg-accent px-4 py-2 text-sm font-medium text-on-accent hover:bg-accent-hover"
+        aria-pressed="false"
+        class="rounded-md border border-strong px-4 py-2 text-sm font-medium text-secondary hover:bg-surface-hover"
       >
         {t.projects.showcaseView}
       </button>
     </div>
 
     <div
+      data-project-view="minimal"
+      class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,11.875rem),1fr))] gap-6 md:gap-8"
+    >
+      {
+        projectData.map((project) => {
+          const trans = project.translations[locale];
+          return (
+            <ProjectMinimalCard
+              title={trans.title}
+              summary={trans.summary}
+              image={project.image}
+            />
+          );
+        })
+      }
+    </div>
+    <div
       data-project-view="cards"
-      class="grid grid-cols-1 gap-8 xl:grid-cols-2"
+      class="mx-auto grid max-w-3xl grid-cols-1 gap-8 xl:grid-cols-2"
       hidden
     >
       {
@@ -65,7 +94,7 @@ const t = useTranslations(locale);
         })
       }
     </div>
-    <div data-project-view="showcase">
+    <div data-project-view="showcase" class="mx-auto max-w-3xl" hidden>
       <ProjectShowcase projects={projectData} locale={locale} />
     </div>
   </div>
@@ -78,10 +107,15 @@ const t = useTranslations(locale);
   const projectViews = document.querySelectorAll<HTMLElement>(
     '[data-project-view]'
   );
+  const projectViewLayout = document.querySelector<HTMLElement>(
+    '[data-project-view-layout]'
+  );
 
   projectViewButtons.forEach((button) => {
     button.addEventListener('click', () => {
       const selectedView = button.dataset.projectViewButton;
+      projectViewLayout?.classList.toggle('max-w-6xl', selectedView === 'minimal');
+      projectViewLayout?.classList.toggle('max-w-3xl', selectedView !== 'minimal');
 
       projectViews.forEach((view) => {
         view.hidden = view.dataset.projectView !== selectedView;
