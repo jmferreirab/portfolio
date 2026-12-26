@@ -59,6 +59,14 @@ const t = useTranslations(locale);
               locale={locale}
             />
             <div class="flex items-center gap-2">
+              <button
+                type="button"
+                data-close-project-lightbox
+                aria-label={t.projects.closeDetails}
+                class="rounded-sm border border-strong px-3 py-2 text-sm font-semibold text-secondary hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-focus-ring"
+              >
+                {t.projects.back}
+              </button>
               <ProjectNavigationButton
                 direction="previous"
                 label={t.projects.previousProject}
@@ -80,18 +88,12 @@ const t = useTranslations(locale);
   aria-label={t.projects.openDetails}
   class="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-transparent p-0 text-primary backdrop:bg-overlay-dialog backdrop:opacity-70 overscroll-contain"
 >
-  <button
-    type="button"
-    data-close-project-lightbox
-    aria-label={t.projects.closeDetails}
-    class="fixed top-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-strong bg-surface-raised text-2xl leading-none text-primary hover:bg-surface-hover"
-    >×</button
-  >
   <div
     data-project-lightbox-layout
-    class="flex min-h-full w-full flex-col"
+    class="relative z-10 flex min-h-full w-full flex-col"
   >
     <div
+      data-project-lightbox-panel
       class="my-auto flex w-full flex-col items-center overflow-hidden border border-strong bg-surface-raised shadow-dialog"
     >
       <div
@@ -118,6 +120,15 @@ const t = useTranslations(locale);
   </div>
 </dialog>
 
+<style>
+  @media (hover: hover) {
+    [data-project-lightbox]:not(:has([data-project-lightbox-panel]:hover))::backdrop {
+      background-color: color-mix(in srgb, var(--overlay-dialog), white 20%);
+      transition: background-color 150ms ease;
+    }
+  }
+</style>
+
 <script>
   const lightbox = document.querySelector<HTMLDialogElement>(
     '[data-project-lightbox]'
@@ -133,9 +144,6 @@ const t = useTranslations(locale);
   );
   const details = lightbox?.querySelector<HTMLElement>(
     '[data-project-lightbox-details]'
-  );
-  const closeButton = lightbox?.querySelector<HTMLButtonElement>(
-    '[data-close-project-lightbox]'
   );
   let returnFocus: HTMLElement | null = null;
   let isOpening = false;
@@ -169,7 +177,9 @@ const t = useTranslations(locale);
       if (await showProject(index)) {
         lightbox.showModal();
         window.dispatchEvent(new Event('project-lightbox:open'));
-        closeButton?.focus();
+        details
+          ?.querySelector<HTMLButtonElement>('[data-close-project-lightbox]')
+          ?.focus();
       }
     } finally {
       isOpening = false;
@@ -210,7 +220,14 @@ const t = useTranslations(locale);
       moveProject(1);
     }
   });
-  closeButton?.addEventListener('click', () => lightbox?.close());
+  details?.addEventListener('click', (event) => {
+    if (
+      event.target instanceof Element &&
+      event.target.closest('[data-close-project-lightbox]')
+    ) {
+      lightbox?.close();
+    }
+  });
   lightbox?.addEventListener('click', (event) => {
     if (
       event.target === lightbox ||
