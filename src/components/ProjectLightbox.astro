@@ -20,7 +20,7 @@ const t = useTranslations(locale);
       return (
         <article
           data-project-lightbox-template={index}
-          data-project-title={trans.title}
+          data-project-title={`${trans.name}: ${trans.title}`}
           data-project-image={project.image}
         >
           <section class="mb-5">

@@ -2,6 +2,7 @@
 import { useTranslations, type Locale } from '../i18n/ui';
 
 interface Props {
+  name: string;
   title: string;
   image: string;
   problem: string;
@@ -13,6 +14,7 @@ interface Props {
 }
 
 const {
+  name,
   title,
   image,
   problem,
@@ -39,7 +41,8 @@ const t = useTranslations(locale);
 
   <div class="p-5">
     <h3 class="mb-5 text-xl font-bold text-primary">
-      {title}
+      <span class="block text-sm font-semibold text-accent-strong">{name}</span>
+      <span class="mt-1 block">{title}</span>
     </h3>
 
     <div class="space-y-5">

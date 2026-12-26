@@ -3,6 +3,7 @@ import { useTranslations, type Locale } from '../i18n/ui';
 
 interface Props {
   id: string;
+  name: string;
   title: string;
   image: string;
   problem: string;
@@ -15,6 +16,7 @@ interface Props {
 
 const {
   id,
+  name,
   title,
   image,
   problem,
@@ -42,7 +44,8 @@ const panelId = `project-panel-${id}`;
     class="flex w-full items-center justify-between border-b-2 border-strong bg-transparent px-5 py-5 text-left transition-colors hover:border-accent md:px-6"
   >
     <h3 class="min-w-0 text-lg font-bold text-primary transition-colors group-hover:text-accent-hover md:text-xl">
-      {title}
+      <span class="block text-sm font-semibold text-accent-strong">{name}</span>
+      <span class="mt-1 block">{title}</span>
     </h3>
     <span class="ml-4 flex h-10 w-10 shrink-0 items-center justify-center">
       <svg

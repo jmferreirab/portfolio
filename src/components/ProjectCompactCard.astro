@@ -1,5 +1,6 @@
 ---
 interface Props {
+  name: string;
   title: string;
   summary: string;
   image: string;
@@ -7,7 +8,7 @@ interface Props {
   openLabel: string;
 }
 
-const { title, summary, image, index, openLabel } = Astro.props;
+const { name, title, summary, image, index, openLabel } = Astro.props;
 ---
 
 <article
@@ -16,7 +17,7 @@ const { title, summary, image, index, openLabel } = Astro.props;
   <button
     type="button"
     data-open-project-lightbox={index}
-    aria-label={`${openLabel}: ${title}`}
+    aria-label={`${openLabel}: ${name}, ${title}`}
     class="group block w-full text-left focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-focus-ring"
   >
     <div class="overflow-hidden">
@@ -29,8 +30,25 @@ const { title, summary, image, index, openLabel } = Astro.props;
       />
     </div>
     <div class="p-4 md:p-5">
-      <h3 class="text-lg font-bold text-primary md:text-lg">{title}</h3>
-      <p class="mt-1 text-xs text-secondary">{summary}</p>
+      <div class="flex min-w-0 items-center justify-between gap-3 text-accent-strong">
+        <span class="min-w-0 truncate text-sm font-semibold">{name}</span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          class="size-4 shrink-0"
+        >
+          <path
+            d="m7.5 4.5 5.5 5.5-5.5 5.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <h3 class="mt-1 text-lg font-bold text-primary">{title}</h3>
+      <p class="mt-1 line-clamp-2 text-xs leading-5 text-secondary">{summary}</p>
     </div>
   </button>
 </article>

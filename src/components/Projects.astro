@@ -73,6 +73,7 @@ const t = useTranslations(locale);
           const trans = project.translations[locale];
           return (
             <ProjectCompactCard
+              name={trans.name}
               title={trans.title}
               summary={trans.summary}
               image={project.image}
@@ -90,6 +91,7 @@ const t = useTranslations(locale);
           return (
             <ProjectAccordionCard
               id={String(index + 1)}
+              name={trans.name}
               title={trans.title}
               image={project.image}
               problem={trans.problem}
@@ -113,6 +115,7 @@ const t = useTranslations(locale);
           const trans = project.translations[locale];
           return (
             <ProjectDetailCard
+              name={trans.name}
               title={trans.title}
               image={project.image}
               problem={trans.problem}
