@@ -31,21 +31,21 @@ const createOutputDirectory = () => {
 const pageUrl =
   process.env.CAPTURE_BASE_URL ?? 'http://localhost:4321/portfolio/en/';
 
-test('capture the first project in desktop and mobile themes', async ({
+test('capture the first project across all themes and viewport sizes', async ({
   browser,
   browserName,
 }) => {
   test.skip(browserName !== 'chromium', 'Captures are generated in Chromium.');
   const outputDirectory = createOutputDirectory();
 
-  for (const theme of ['dark', 'light'] as const) {
+  for (const theme of ['light', 'blue-dark', 'carbon-dark'] as const) {
     for (const size of [
       { name: 'desktop', width: 1440, height: 1100 },
       { name: 'mobile', width: 390, height: 844 },
     ]) {
       const context = await browser.newContext({
         viewport: { width: size.width, height: size.height },
-        colorScheme: theme,
+        colorScheme: theme === 'light' ? 'light' : 'dark',
       });
       await context.addInitScript((mode) => {
         localStorage.setItem(
@@ -58,23 +58,20 @@ test('capture the first project in desktop and mobile themes', async ({
       await page.goto(pageUrl);
       const projects = page.locator('#projects');
       await projects.scrollIntoViewIfNeeded();
-      const projectImage = page
-        .locator('[data-project-slide]')
-        .first()
-        .locator('img');
+      await page.locator('[data-project-view-button="showcase"]').click();
+      const showcase = page.locator('[data-project-view="showcase"]');
+      await showcase.locator('[data-project-showcase]').hover();
+      const firstSlide = showcase.locator('[data-project-slide]').first();
+      const projectImage = firstSlide.locator('img');
       await projectImage.waitFor({ state: 'visible' });
       await projectImage.evaluate((image: HTMLImageElement) => image.decode());
       await page.screenshot({
         path: join(outputDirectory, `${theme}-${size.name}-closed.png`),
       });
 
-      await page
-        .locator('[data-project-slide]')
-        .first()
-        .locator('[data-open-project]')
-        .click();
-      await page.locator('[data-project-dialog][open]').waitFor();
-      const dialogImage = page.locator('[data-dialog-image]');
+      await firstSlide.locator('[data-open-project-lightbox]').click();
+      await page.locator('[data-project-lightbox][open]').waitFor();
+      const dialogImage = page.locator('[data-project-lightbox-image]');
       await dialogImage.evaluate((image: HTMLImageElement) => image.decode());
       await page.screenshot({
         path: join(outputDirectory, `${theme}-${size.name}-open.png`),
