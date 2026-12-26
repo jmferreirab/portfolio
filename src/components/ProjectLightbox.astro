@@ -23,27 +23,27 @@ const t = useTranslations(locale);
           data-project-title={trans.title}
           data-project-image={project.image}
         >
-          <section class="mb-6">
-            <h3 class="mb-2 text-sm font-semibold tracking-wide text-accent-strong uppercase">
+          <section class="mb-5">
+            <h3 class="mb-1 text-sm font-semibold tracking-wide text-accent-strong uppercase">
               {t.projects.problem}
             </h3>
             <p class="leading-relaxed text-secondary">{trans.problem}</p>
           </section>
-          <section class="mb-6">
-            <h3 class="mb-2 text-sm font-semibold tracking-wide text-accent-strong uppercase">
+          <section class="mb-5">
+            <h3 class="mb-1 text-sm font-semibold tracking-wide text-accent-strong uppercase">
               {t.projects.solution}
             </h3>
             <p class="leading-relaxed text-secondary">{trans.solution}</p>
           </section>
           {trans.result && (
-            <section class="mb-6">
-              <h3 class="mb-2 text-sm font-semibold tracking-wide text-accent-strong uppercase">
+            <section class="mb-5">
+              <h3 class="mb-1 text-sm font-semibold tracking-wide text-accent-strong uppercase">
                 {t.projects.result}
               </h3>
               <p class="leading-relaxed text-secondary">{trans.result}</p>
             </section>
           )}
-          <section class="mb-6">
+          <section class="mb-5">
             <div class="flex flex-wrap gap-2">
               {project.technologies.map((technology) => (
                 <span class="inline-flex rounded bg-accent-showcase-soft px-3 py-1 text-xs font-medium text-accent-strong">
@@ -52,7 +52,7 @@ const t = useTranslations(locale);
               ))}
             </div>
           </section>
-          <div class="mt-7 flex items-center justify-between gap-4 border-t border-strong pt-4">
+          <div class="mt-4 flex items-center justify-between gap-4 border-t border-strong pt-4">
             <ProjectLinks
               repository={project.repository}
               demo={project.demo}
@@ -104,11 +104,11 @@ const t = useTranslations(locale);
           class="block h-full w-full object-contain"
         />
       </div>
-      <div class="w-full py-5 text-left md:py-6">
+      <div class="w-full py-5 text-left">
         <div class="mx-auto w-full max-w-3xl px-5 lg:px-7">
           <h2
             data-project-lightbox-title
-            class="mb-7 text-2xl font-bold text-primary md:text-3xl"
+            class="mb-5 text-2xl font-bold text-primary md:text-3xl"
           >
           </h2>
           <div data-project-lightbox-details></div>
