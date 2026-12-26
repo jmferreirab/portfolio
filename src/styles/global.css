@@ -45,11 +45,11 @@
 
 :root {
   color-scheme: light;
-  --surface: #fffefa;
-  --surface-muted: #f7f5ef;
-  --surface-raised: #fffefa;
-  --surface-chip: #f1efe8;
-  --surface-hover: #efede6;
+  --surface: #fcfdfd;
+  --surface-muted: #f4f7f8;
+  --surface-raised: #fcfdfd;
+  --surface-chip: #edf2f4;
+  --surface-hover: #e8eef0;
   --surface-inverse: var(--color-gray-900);
   --text-primary: var(--color-gray-900);
   --text-secondary: var(--color-gray-700);
@@ -57,17 +57,17 @@
   --text-hover: var(--color-gray-900);
   --text-inverse-muted: var(--color-gray-300);
   --text-inverse: var(--color-white);
-  --accent: #a54835;
-  --accent-progress: #a54835;
-  --accent-showcase-soft: #f8eae5;
-  --accent-hover: #873b2d;
-  --accent-soft: #f8eae5;
-  --accent-strong: #873b2d;
+  --accent: #286477;
+  --accent-progress: #286477;
+  --accent-showcase-soft: #e7f0f2;
+  --accent-hover: #1f4f60;
+  --accent-soft: #e7f0f2;
+  --accent-strong: #1f4f60;
   --on-accent: var(--color-white);
   --border-subtle: var(--color-gray-200);
   --border-strong: var(--color-gray-300);
   --border-floating: var(--color-gray-800);
-  --focus-ring: #b4523c;
+  --focus-ring: #337d91;
   --overlay-mobile: rgb(0 0 0 / 0.5);
   --overlay-dialog: var(--color-slate-950);
   --shadow-showcase-token: 0 5px 5px 0 rgb(0 0 0 / 0.31);
