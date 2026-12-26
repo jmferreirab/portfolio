@@ -23,36 +23,38 @@ const t = useTranslations(locale);
           data-project-title={`${trans.name}: ${trans.title}`}
           data-project-image={project.image}
         >
-          <section class="mb-5">
-            <h3 class="mb-1 text-sm font-semibold tracking-wide text-accent-strong uppercase">
-              {t.projects.problem}
-            </h3>
-            <p class="leading-relaxed text-secondary">{trans.problem}</p>
-          </section>
-          <section class="mb-5">
-            <h3 class="mb-1 text-sm font-semibold tracking-wide text-accent-strong uppercase">
-              {t.projects.solution}
-            </h3>
-            <p class="leading-relaxed text-secondary">{trans.solution}</p>
-          </section>
-          {trans.result && (
+          <div data-project-lightbox-body>
             <section class="mb-5">
               <h3 class="mb-1 text-sm font-semibold tracking-wide text-accent-strong uppercase">
-                {t.projects.result}
+                {t.projects.problem}
               </h3>
-              <p class="leading-relaxed text-secondary">{trans.result}</p>
+              <p class="leading-relaxed text-secondary">{trans.problem}</p>
             </section>
-          )}
-          <section class="mb-5">
-            <div class="flex flex-wrap gap-2">
-              {project.technologies.map((technology) => (
-                <span class="inline-flex rounded bg-accent-showcase-soft px-3 py-1 text-xs font-medium text-accent-strong">
-                  {technology}
-                </span>
-              ))}
-            </div>
-          </section>
-          <div class="mt-4 flex items-center justify-between gap-4 border-t border-strong pt-4">
+            <section class="mb-5">
+              <h3 class="mb-1 text-sm font-semibold tracking-wide text-accent-strong uppercase">
+                {t.projects.solution}
+              </h3>
+              <p class="leading-relaxed text-secondary">{trans.solution}</p>
+            </section>
+            {trans.result && (
+              <section class="mb-5">
+                <h3 class="mb-1 text-sm font-semibold tracking-wide text-accent-strong uppercase">
+                  {t.projects.result}
+                </h3>
+                <p class="leading-relaxed text-secondary">{trans.result}</p>
+              </section>
+            )}
+            <section class="mb-0">
+              <div class="flex flex-wrap gap-2">
+                {project.technologies.map((technology) => (
+                  <span class="inline-flex rounded bg-accent-showcase-soft px-3 py-1 text-xs font-medium text-accent-strong">
+                    {technology}
+                  </span>
+                ))}
+              </div>
+            </section>
+          </div>
+          <div data-project-lightbox-controls>
             <ProjectLinks
               repository={project.repository}
               demo={project.demo}
@@ -94,7 +96,7 @@ const t = useTranslations(locale);
   >
     <div
       data-project-lightbox-panel
-      class="my-0 flex min-h-dvh w-full flex-col items-center overflow-hidden border border-strong bg-surface-raised shadow-dialog sm:my-auto sm:min-h-0"
+      class="my-0 flex h-dvh min-h-dvh w-full flex-col items-center overflow-hidden border border-strong bg-surface-raised shadow-dialog sm:my-auto sm:h-auto sm:min-h-0"
     >
       <div
         class="hidden h-64 w-full shrink-0 items-center justify-center bg-surface-raised sm:flex"
@@ -106,14 +108,23 @@ const t = useTranslations(locale);
           class="block h-full w-full object-contain"
         />
       </div>
-      <div class="w-full py-5 text-left">
-        <div class="mx-auto w-full max-w-3xl px-5 lg:px-7">
-          <h2
-            data-project-lightbox-title
-            class="mb-5 text-2xl font-bold text-primary md:text-3xl"
+      <div class="flex min-h-0 w-full flex-1 flex-col text-left sm:block sm:flex-none">
+        <div class="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col sm:block sm:flex-none">
+          <div
+            data-project-lightbox-scroll
+            class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:overflow-visible lg:px-7"
           >
-          </h2>
-          <div data-project-lightbox-details></div>
+            <h2
+              data-project-lightbox-title
+              class="mb-5 text-2xl font-bold text-primary md:text-3xl"
+            >
+            </h2>
+            <div data-project-lightbox-details></div>
+          </div>
+          <div
+            data-project-lightbox-controls
+            class="flex shrink-0 items-center justify-between gap-4 border-t border-strong bg-surface-raised px-5 py-3 lg:px-7"
+          ></div>
         </div>
       </div>
     </div>
@@ -121,6 +132,10 @@ const t = useTranslations(locale);
 </dialog>
 
 <style>
+  [data-project-lightbox-controls] {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
   @media (hover: hover) {
     [data-project-lightbox]:not(:has([data-project-lightbox-panel]:hover))::backdrop {
       background-color: color-mix(in srgb, var(--overlay-dialog), white 20%);
@@ -145,6 +160,12 @@ const t = useTranslations(locale);
   const details = lightbox?.querySelector<HTMLElement>(
     '[data-project-lightbox-details]'
   );
+  const controls = lightbox?.querySelector<HTMLElement>(
+    '[data-project-lightbox-controls]'
+  );
+  const scrollArea = lightbox?.querySelector<HTMLElement>(
+    '[data-project-lightbox-scroll]'
+  );
   let returnFocus: HTMLElement | null = null;
   let isOpening = false;
   let activeIndex = 0;
@@ -153,14 +174,36 @@ const t = useTranslations(locale);
     const template = source?.querySelector<HTMLElement>(
       `[data-project-lightbox-template="${index}"]`
     );
-    if (!lightbox || !image || !title || !details || !template) return false;
+    const body = template?.querySelector<HTMLElement>(
+      '[data-project-lightbox-body]'
+    );
+    const templateControls = template?.querySelector<HTMLElement>(
+      '[data-project-lightbox-controls]'
+    );
+    if (
+      !lightbox ||
+      !image ||
+      !title ||
+      !details ||
+      !controls ||
+      !scrollArea ||
+      !template ||
+      !body ||
+      !templateControls
+    ) return false;
     activeIndex = index;
     image.removeAttribute('src');
     image.src = template.dataset.projectImage ?? '';
     image.alt = template.dataset.projectTitle ?? '';
     title.textContent = template.dataset.projectTitle ?? '';
     lightbox.setAttribute('aria-label', template.dataset.projectTitle ?? '');
-    details.replaceChildren(...Array.from(template.cloneNode(true).childNodes));
+    details.replaceChildren(
+      ...Array.from(body.childNodes, (node) => node.cloneNode(true))
+    );
+    controls.replaceChildren(
+      ...Array.from(templateControls.childNodes, (node) => node.cloneNode(true))
+    );
+    scrollArea.scrollTop = 0;
     try {
       await image.decode();
     } catch {
@@ -177,7 +220,7 @@ const t = useTranslations(locale);
       if (await showProject(index)) {
         lightbox.showModal();
         window.dispatchEvent(new Event('project-lightbox:open'));
-        details
+        controls
           ?.querySelector<HTMLButtonElement>('[data-close-project-lightbox]')
           ?.focus();
       }
@@ -209,7 +252,7 @@ const t = useTranslations(locale);
       });
     });
 
-  details?.addEventListener('click', (event) => {
+  controls?.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
     const button = event.target.closest<HTMLButtonElement>(
       '[data-project-navigation-button]'
@@ -220,7 +263,7 @@ const t = useTranslations(locale);
       moveProject(1);
     }
   });
-  details?.addEventListener('click', (event) => {
+  controls?.addEventListener('click', (event) => {
     if (
       event.target instanceof Element &&
       event.target.closest('[data-close-project-lightbox]')
@@ -239,6 +282,7 @@ const t = useTranslations(locale);
   });
   lightbox?.addEventListener('close', () => {
     details?.replaceChildren();
+    controls?.replaceChildren();
     returnFocus?.focus();
     returnFocus = null;
     window.dispatchEvent(new Event('project-lightbox:close'));
