@@ -67,7 +67,7 @@ const t = useTranslations(locale);
 <dialog
   data-project-lightbox
   aria-label={t.projects.openDetails}
-  class="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-transparent p-0 text-primary backdrop:bg-overlay-dialog backdrop:opacity-100 overscroll-contain"
+  class="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-transparent p-0 text-primary backdrop:bg-overlay-dialog backdrop:opacity-70 overscroll-contain"
 >
   <button
     type="button"
@@ -78,7 +78,7 @@ const t = useTranslations(locale);
   >
   <div
     data-project-lightbox-layout
-    class="mx-auto flex min-h-full max-w-4xl flex-col px-6"
+    class="flex min-h-full w-full flex-col"
   >
     <div
       class="my-auto flex w-full flex-col items-center overflow-hidden border border-strong bg-surface-raised shadow-dialog"
@@ -93,13 +93,15 @@ const t = useTranslations(locale);
           class="block h-full w-full object-contain"
         />
       </div>
-      <div class="w-full px-5 py-5 text-left md:px-7 md:py-6">
-        <h2
-          data-project-lightbox-title
-          class="mb-7 text-2xl font-bold text-primary md:text-3xl"
-        >
-        </h2>
-        <div data-project-lightbox-details></div>
+      <div class="w-full py-5 text-left md:py-6">
+        <div class="mx-auto w-full max-w-3xl px-5 lg:px-7">
+          <h2
+            data-project-lightbox-title
+            class="mb-7 text-2xl font-bold text-primary md:text-3xl"
+          >
+          </h2>
+          <div data-project-lightbox-details></div>
+        </div>
       </div>
     </div>
   </div>

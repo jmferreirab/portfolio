@@ -102,7 +102,7 @@ html[data-theme='blue-dark'] {
   --overlay-mobile: rgb(0 0 0 / 0.5);
   --overlay-dialog: var(--color-slate-950);
   --shadow-showcase-token: 0 5px 5px 0 rgb(0 0 0 / 0.31);
-  --shadow-dialog-token: 0 10px 30px 5px rgb(17 33 50 / 0.44);
+  --shadow-dialog-token: 0 10px 30px 10px rgb(17 33 50 / 1);
 }
 
 html[data-theme='carbon-dark'] {
