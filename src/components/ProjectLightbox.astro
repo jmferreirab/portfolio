@@ -94,10 +94,10 @@ const t = useTranslations(locale);
   >
     <div
       data-project-lightbox-panel
-      class="my-auto flex w-full flex-col items-center overflow-hidden border border-strong bg-surface-raised shadow-dialog"
+      class="my-0 flex min-h-dvh w-full flex-col items-center overflow-hidden border border-strong bg-surface-raised shadow-dialog sm:my-auto sm:min-h-0"
     >
       <div
-        class="flex h-64 w-full shrink-0 items-center justify-center bg-surface-raised"
+        class="hidden h-64 w-full shrink-0 items-center justify-center bg-surface-raised sm:flex"
       >
         <img
           data-project-lightbox-image
