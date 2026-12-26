@@ -41,7 +41,7 @@ function applyTheme(theme: ThemeMode) {
   html.style.colorScheme = theme === 'light' ? 'light' : 'dark';
   document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute(
     'content',
-    theme === 'light' ? '#ffffff' : theme === 'blue-dark' ? '#030712' : '#17191c'
+    theme === 'light' ? '#fffefa' : theme === 'blue-dark' ? '#030712' : '#17191c'
   );
 }
 

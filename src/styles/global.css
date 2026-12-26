@@ -45,11 +45,11 @@
 
 :root {
   color-scheme: light;
-  --surface: var(--color-white);
-  --surface-muted: var(--color-gray-50);
-  --surface-raised: var(--color-white);
-  --surface-chip: var(--color-gray-100);
-  --surface-hover: var(--color-gray-100);
+  --surface: #fffefa;
+  --surface-muted: #f7f5ef;
+  --surface-raised: #fffefa;
+  --surface-chip: #f1efe8;
+  --surface-hover: #efede6;
   --surface-inverse: var(--color-gray-900);
   --text-primary: var(--color-gray-900);
   --text-secondary: var(--color-gray-700);
@@ -57,17 +57,17 @@
   --text-hover: var(--color-gray-900);
   --text-inverse-muted: var(--color-gray-300);
   --text-inverse: var(--color-white);
-  --accent: var(--color-blue-600);
-  --accent-progress: var(--color-blue-600);
-  --accent-showcase-soft: var(--color-blue-50);
-  --accent-hover: var(--color-blue-700);
-  --accent-soft: var(--color-blue-50);
-  --accent-strong: var(--color-blue-700);
+  --accent: #a54835;
+  --accent-progress: #a54835;
+  --accent-showcase-soft: #f8eae5;
+  --accent-hover: #873b2d;
+  --accent-soft: #f8eae5;
+  --accent-strong: #873b2d;
   --on-accent: var(--color-white);
   --border-subtle: var(--color-gray-200);
   --border-strong: var(--color-gray-300);
   --border-floating: var(--color-gray-800);
-  --focus-ring: #3b82f6;
+  --focus-ring: #b4523c;
   --overlay-mobile: rgb(0 0 0 / 0.5);
   --overlay-dialog: var(--color-slate-950);
   --shadow-showcase-token: 0 5px 5px 0 rgb(0 0 0 / 0.31);
