@@ -94,6 +94,7 @@ export const projectData: Project[] = [
   },
   {
     image: `${publicBase}3.webp`,
+    demo: 'https://media-explorer-seven.vercel.app/',
     technologies: ['Astro', 'TypeScript', 'IndexedDB', 'Service Workers', 'File System Access API', 'Vitest', 'Playwright'],
     featured: true,
     translations: {
