@@ -32,3 +32,4 @@ yarn-error.log*
 *.tmp
 test-results/
 playwright-report/
+artifacts/

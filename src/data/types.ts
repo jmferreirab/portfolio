@@ -14,11 +14,13 @@ export interface Experience {
 }
 
 export interface Project {
+  image: string;
   technologies: string[];
   repository?: string;
   demo?: string;
   featured?: boolean;
   translations: Record<Locale, {
+    name: string;
     title: string;
     summary: string;
     problem: string;

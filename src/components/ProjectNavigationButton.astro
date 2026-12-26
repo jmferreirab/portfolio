@@ -1,0 +1,34 @@
+---
+interface Props {
+  direction: 'previous' | 'next';
+  label: string;
+}
+
+const { direction, label } = Astro.props;
+---
+
+<button
+  type="button"
+  data-project-navigation-button={direction}
+  aria-label={label}
+  class="flex h-9 w-9 items-center justify-center rounded-sm border border-strong text-secondary hover:bg-surface-hover"
+>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="h-4 w-4 shrink-0"
+  >
+    {
+      direction === 'previous' ? (
+        <path d="M19 12H5m7 7-7-7 7-7" />
+      ) : (
+        <path d="M5 12h14m-7-7 7 7-7 7" />
+      )
+    }
+  </svg>
+</button>

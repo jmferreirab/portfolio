@@ -371,7 +371,8 @@ portfolio/
 │   │   ├── Experience.astro
 │   │   ├── ExperienceItem.astro
 │   │   ├── Projects.astro
-│   │   ├── ProjectCard.astro
+│   │   ├── ProjectCompactCard.astro
+│   │   ├── ProjectDetailCard.astro
 │   │   ├── Skills.astro
 │   │   ├── Contact.astro
 │   │   └── Footer.astro
@@ -574,6 +575,12 @@ Avoid:
 - Neon effects.
 - Excessive shadows.
 - Glassmorphism.
+
+### Color themes
+
+The site provides three selectable color themes: light, blue-dark, and carbon-dark. When no user preference is stored, the operating system preference selects light or blue-dark. Explicit selections persist across visits, and the theme control cycles through the three options.
+
+Color roles are semantic tokens defined in `src/styles/global.css` and shared by components. Components should use those roles for recurring surfaces, text, borders, accents, overlays, and theme-sensitive shadows instead of assigning a separate palette utility for each theme.
 
 ---
 

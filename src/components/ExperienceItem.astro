@@ -30,36 +30,36 @@ const dateRange = endDate
 ---
 
 <div
-  class="border-b border-gray-200 pb-12 last:border-b-0 dark:border-gray-800"
+  class="border-b border-subtle pb-12 last:border-b-0"
 >
   <div class="mb-4">
     <div
       class="mb-2 flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between"
     >
-      <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100">
+      <h3 class="text-xl font-bold text-primary">
         {company}
       </h3>
-      <span class="text-sm text-gray-500 dark:text-gray-400">
+      <span class="text-sm text-muted">
         {dateRange}
       </span>
     </div>
     <div
-      class="flex flex-col gap-2 text-lg text-gray-700 md:flex-row md:items-center dark:text-gray-300"
+      class="flex flex-col gap-2 text-lg text-secondary md:flex-row md:items-center"
     >
       <span class="font-semibold">{role}</span>
-      <span class="hidden text-gray-400 md:inline dark:text-gray-600">·</span>
-      <span class="text-gray-600 dark:text-gray-400">{location}</span>
+      <span class="hidden text-muted md:inline">·</span>
+      <span class="text-muted">{location}</span>
     </div>
   </div>
 
-  <p class="mb-4 leading-relaxed text-gray-700 dark:text-gray-300">
+  <p class="mb-4 leading-relaxed text-secondary">
     {summary}
   </p>
 
   <div class="flex flex-wrap gap-2">
     {
       technologies.map((tech) => (
-        <span class="inline-flex rounded bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+        <span class="inline-flex rounded bg-accent-soft px-3 py-1 text-sm font-medium text-accent-strong">
           {tech}
         </span>
       ))

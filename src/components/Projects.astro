@@ -2,30 +2,98 @@
 import { projectData } from '../data/collections';
 import { useTranslations, type Locale } from '../i18n/ui';
 import { SECTION_IDS } from '../constants/navigation';
-import ProjectCard from './ProjectCard.astro';
+import ProjectDetailCard from './ProjectDetailCard.astro';
+import ProjectAccordionCard from './ProjectAccordionCard.astro';
+import ProjectCompactCard from './ProjectCompactCard.astro';
+import ProjectShowcase from './ProjectShowcase.astro';
+import ProjectLightbox from './ProjectLightbox.astro';
 
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const t = useTranslations(locale);
-
 ---
 
 <section
   id={SECTION_IDS.projects}
-  class="border-t border-gray-200 bg-gray-50 py-16 md:py-24 dark:border-gray-800 dark:bg-gray-900"
+  class="border-t border-subtle bg-surface-muted py-16 md:py-24"
 >
-  <div class="mx-auto max-w-3xl px-6">
+  <div
+    data-project-view-layout
+    class="mx-auto max-w-7xl px-6"
+  >
     <h2
-      class="mb-12 text-3xl font-bold text-gray-900 md:text-4xl dark:text-gray-100"
+      class="mb-12 text-3xl font-bold text-primary md:text-4xl text-center"
     >
       {t.projects.title}
     </h2>
-    <div class="space-y-4" data-project-accordion>
+    <div
+      class="mb-8 flex flex-wrap gap-2 justify-center"
+      role="group"
+      aria-label={t.projects.viewOptions}
+    >
+      <button
+        type="button"
+        data-project-view-button="compact"
+        aria-pressed="true"
+        class="rounded-md border border-accent bg-accent px-4 py-2 text-sm font-medium text-on-accent hover:bg-accent-hover"
+      >
+        {t.projects.compactCardsView}
+      </button>
+      <button
+        type="button"
+        data-project-view-button="showcase"
+        aria-pressed="false"
+        class="rounded-md border border-strong px-4 py-2 text-sm font-medium text-secondary hover:bg-surface-hover"
+      >
+        {t.projects.showcaseView}
+      </button>
+      <button
+        type="button"
+        data-project-view-button="detail"
+        aria-pressed="false"
+        class="rounded-md border border-strong px-4 py-2 text-sm font-medium text-secondary hover:bg-surface-hover"
+      >
+        {t.projects.detailedCardsView}
+      </button>
+      <button
+        type="button"
+        data-project-view-button="accordion"
+        aria-pressed="false"
+        class="rounded-md border border-strong px-4 py-2 text-sm font-medium text-secondary hover:bg-surface-hover"
+      >
+        {t.projects.accordionView}
+      </button>
+    </div>
+
+    <div
+      data-project-view="compact"
+      class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,20.875rem),1fr))] gap-6 md:gap-8"
+    >
       {
-        projectData.map((project) => {
+        projectData.map((project, index) => {
           const trans = project.translations[locale];
           return (
-            <ProjectCard
+            <ProjectCompactCard
+              name={trans.name}
               title={trans.title}
+              summary={trans.summary}
+              image={project.image}
+              index={index}
+              openLabel={t.projects.openDetails}
+            />
+          );
+        })
+      }
+    </div>
+    <div data-project-view="accordion" class="mx-auto max-w-3xl space-y-4" hidden>
+      {
+        projectData.map((project, index) => {
+          const trans = project.translations[locale];
+          return (
+            <ProjectAccordionCard
+              id={String(index + 1)}
+              name={trans.name}
+              title={trans.title}
+              image={project.image}
               problem={trans.problem}
               solution={trans.solution}
               result={trans.result}
@@ -37,45 +105,104 @@ const t = useTranslations(locale);
         })
       }
     </div>
+    <div
+      data-project-view="detail"
+      class="mx-auto grid grid-cols-1 gap-8"
+      hidden
+    >
+      {
+        projectData.map((project) => {
+          const trans = project.translations[locale];
+          return (
+            <ProjectDetailCard
+              name={trans.name}
+              title={trans.title}
+              image={project.image}
+              problem={trans.problem}
+              solution={trans.solution}
+              result={trans.result}
+              technologies={project.technologies}
+              repository={project.repository}
+              demo={project.demo}
+            />
+          );
+        })
+      }
+    </div>
+    <div data-project-view="showcase" class="mx-auto max-w-3xl" hidden>
+      <ProjectShowcase projects={projectData} locale={locale} />
+    </div>
+    <ProjectLightbox projects={projectData} locale={locale} />
   </div>
 </section>
 
 <script>
-  const accordionItems = document.querySelectorAll(
+  const projectViewButtons = document.querySelectorAll<HTMLButtonElement>(
+    '[data-project-view-button]'
+  );
+  const projectViews = document.querySelectorAll<HTMLElement>(
+    '[data-project-view]'
+  );
+  const projectViewLayout = document.querySelector<HTMLElement>(
+    '[data-project-view-layout]'
+  );
+  const accordionItems = document.querySelectorAll<HTMLElement>(
     '[data-project-accordion-item]'
   );
 
+  const setAccordionState = (item: HTMLElement, isOpen: boolean) => {
+    const trigger = item.querySelector<HTMLButtonElement>('[data-project-trigger]');
+    const panel = item.querySelector<HTMLElement>('[data-project-panel]');
+    const icon = item.querySelector<SVGElement>('[data-project-icon]');
+    item.dataset.open = String(isOpen);
+    trigger?.setAttribute('aria-expanded', String(isOpen));
+    if (panel) {
+      panel.classList.toggle('is-open', isOpen);
+      panel.classList.toggle('is-closed', !isOpen);
+      panel.inert = !isOpen;
+    }
+    icon?.classList.toggle('rotate-180', isOpen);
+  };
+
   accordionItems.forEach((item) => {
-    const trigger = item.querySelector('[data-project-trigger]');
-    const panel = item.querySelector('[data-project-panel]');
-    const icon = item.querySelector('[data-project-icon]');
+    item.querySelector<HTMLButtonElement>('[data-project-trigger]')?.addEventListener(
+      'click',
+      () => {
+        const shouldOpen = item.dataset.open !== 'true';
+        accordionItems.forEach((otherItem) => setAccordionState(otherItem, false));
+        setAccordionState(item, shouldOpen);
+      }
+    );
+  });
 
-    const setState = (isOpen: boolean) => {
-      item.classList.toggle('is-open', isOpen);
-      item.setAttribute('data-open', String(isOpen));
-      trigger?.setAttribute('aria-expanded', String(isOpen));
-      panel?.classList.toggle('is-open', isOpen);
-      panel?.classList.toggle('is-closed', !isOpen);
-      icon?.classList.toggle('rotate-180', isOpen);
-    };
+  projectViewButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const selectedView = button.dataset.projectViewButton;
+      const usesWideLayout = selectedView === 'compact';
+      projectViewLayout?.classList.toggle('max-w-7xl', usesWideLayout);
+      projectViewLayout?.classList.toggle('max-w-3xl', !usesWideLayout);
 
-    trigger?.addEventListener('click', () => {
-      const shouldOpen = item.getAttribute('data-open') !== 'true';
-
-      accordionItems.forEach((otherItem) => {
-        const otherTrigger = otherItem.querySelector('[data-project-trigger]');
-        const otherPanel = otherItem.querySelector('[data-project-panel]');
-        const otherIcon = otherItem.querySelector('[data-project-icon]');
-
-        otherItem.classList.remove('is-open');
-        otherItem.setAttribute('data-open', 'false');
-        otherTrigger?.setAttribute('aria-expanded', 'false');
-        otherPanel?.classList.remove('is-open');
-        otherPanel?.classList.add('is-closed');
-        otherIcon?.classList.remove('rotate-180');
+      projectViews.forEach((view) => {
+        view.hidden = view.dataset.projectView !== selectedView;
       });
-
-      setState(shouldOpen);
+      window.dispatchEvent(
+        new Event(
+          selectedView === 'showcase'
+            ? 'project-showcase:activate'
+            : 'project-showcase:deactivate'
+        )
+      );
+      projectViewButtons.forEach((viewButton) => {
+        const isSelected = viewButton === button;
+        viewButton.setAttribute('aria-pressed', String(isSelected));
+        viewButton.classList.toggle('border-accent', isSelected);
+        viewButton.classList.toggle('bg-accent', isSelected);
+        viewButton.classList.toggle('text-on-accent', isSelected);
+        viewButton.classList.toggle('border-strong', !isSelected);
+        viewButton.classList.toggle('text-secondary', !isSelected);
+        viewButton.classList.toggle('hover:bg-accent-hover', isSelected);
+        viewButton.classList.toggle('hover:bg-surface-hover', !isSelected);
+      });
     });
   });
 </script>

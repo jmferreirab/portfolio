@@ -1,0 +1,121 @@
+---
+import { useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  name: string;
+  title: string;
+  image: string;
+  problem: string;
+  solution: string;
+  result?: string;
+  technologies: string[];
+  repository?: string;
+  demo?: string;
+}
+
+const {
+  name,
+  title,
+  image,
+  problem,
+  solution,
+  result,
+  technologies,
+  repository,
+  demo,
+} = Astro.props;
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const t = useTranslations(locale);
+---
+
+<article
+  class="overflow-hidden rounded-xl border border-strong bg-surface-raised shadow-sm"
+>
+  <img
+    src={image}
+    alt=""
+    loading="lazy"
+    decoding="async"
+    class="mx-auto block h-auto max-h-50 w-full bg-white object-contain"
+  />
+
+  <div class="p-5">
+    <h3 class="mb-5 text-xl font-bold text-primary">
+      <span class="block text-sm font-semibold text-accent-strong">{name}</span>
+      <span class="mt-1 block">{title}</span>
+    </h3>
+
+    <div class="space-y-5">
+      <section>
+        <h4 class="mb-1 text-sm font-semibold text-accent-strong">
+          {t.projects.problem}
+        </h4>
+        <p class="leading-relaxed text-secondary">
+          {problem}
+        </p>
+      </section>
+
+      <section>
+        <h4 class="mb-1 text-sm font-semibold text-accent-strong">
+          {t.projects.solution}
+        </h4>
+        <p class="leading-relaxed text-secondary">
+          {solution}
+        </p>
+      </section>
+
+      {
+        result && (
+          <section>
+            <h4 class="mb-1 text-sm font-semibold text-accent-strong">
+              {t.projects.result}
+            </h4>
+            <p class="leading-relaxed text-secondary">
+              {result}
+            </p>
+          </section>
+        )
+      }
+    </div>
+
+    <section class="mt-5 border-t border-strong pt-4">
+      <div class="flex flex-wrap gap-2">
+        {
+          technologies.map((tech) => (
+            <span class="inline-flex rounded bg-accent-soft px-3 py-1 text-sm font-medium text-accent-strong">
+              {tech}
+            </span>
+          ))
+        }
+      </div>
+    </section>
+
+    {
+      (repository || demo) && (
+        <div class="mt-4 flex flex-wrap gap-4 border-t border-strong pt-4">
+          {repository && (
+            <a
+              href={repository}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent transition-colors hover:text-accent-hover"
+            >
+              Repository →
+            </a>
+          )}
+          {demo && (
+            <a
+              href={demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent transition-colors hover:text-accent-hover"
+            >
+              Demo →
+            </a>
+          )}
+        </div>
+      )
+    }
+  </div>
+</article>
+
