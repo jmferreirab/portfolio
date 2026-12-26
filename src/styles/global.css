@@ -69,7 +69,7 @@
   --border-floating: var(--color-gray-800);
   --focus-ring: #3b82f6;
   --overlay-mobile: rgb(0 0 0 / 0.5);
-  --overlay-dialog: color-mix(in oklab, var(--color-slate-900) 55%, transparent);
+  --overlay-dialog: var(--color-slate-950);
   --shadow-showcase-token: 0 5px 5px 0 rgb(0 0 0 / 0.31);
   --shadow-dialog-token: 0 10px 30px 5px rgb(17 33 50 / 0.44);
 }
@@ -100,7 +100,7 @@ html[data-theme='blue-dark'] {
   --border-floating: var(--color-gray-800);
   --focus-ring: #60a5fa;
   --overlay-mobile: rgb(0 0 0 / 0.5);
-  --overlay-dialog: color-mix(in oklab, var(--color-slate-950) 80%, transparent);
+  --overlay-dialog: var(--color-slate-950);
   --shadow-showcase-token: 0 5px 5px 0 rgb(0 0 0 / 0.31);
   --shadow-dialog-token: 0 10px 30px 5px rgb(17 33 50 / 0.44);
 }
