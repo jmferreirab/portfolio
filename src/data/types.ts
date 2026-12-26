@@ -20,6 +20,7 @@ export interface Project {
   demo?: string;
   featured?: boolean;
   translations: Record<Locale, {
+    name: string;
     title: string;
     summary: string;
     problem: string;
