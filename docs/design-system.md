@@ -88,7 +88,7 @@ The third theme uses a neutral charcoal foundation with a subtle cool cast, cris
 
 - Global token, body defaults, focus, and reduced motion: `src/styles/global.css`
 - Header and mobile navigation: `src/components/Header.astro`, `src/components/MobileMenuSidebar.astro`
-- Main section and content surfaces: `Hero.astro`, `About.astro`, `Experience.astro`, `ExperienceItem.astro`, `Projects.astro`, `ProjectCard.astro`, `Skills.astro`, `Contact.astro`, and `Footer.astro` under `src/components/`
+- Main section and content surfaces: `Hero.astro`, `About.astro`, `Experience.astro`, `ExperienceItem.astro`, `Projects.astro`, `ProjectCompactCard.astro`, `ProjectDetailCard.astro`, `Skills.astro`, `Contact.astro`, and `Footer.astro` under `src/components/`
 - Dense project display and dialog surfaces: `src/components/ProjectShowcase.astro`
 
 Components use semantic tokens for recurring colors. A few roles remain intentionally distinct because the original surfaces used different colors, such as control borders, metadata, selected project states, and showcase chips.

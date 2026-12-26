@@ -2,9 +2,9 @@
 import { projectData } from '../data/collections';
 import { useTranslations, type Locale } from '../i18n/ui';
 import { SECTION_IDS } from '../constants/navigation';
-import ProjectCard from './ProjectCard.astro';
+import ProjectDetailCard from './ProjectDetailCard.astro';
 import ProjectAccordionCard from './ProjectAccordionCard.astro';
-import ProjectMinimalCard from './ProjectMinimalCard.astro';
+import ProjectCompactCard from './ProjectCompactCard.astro';
 import ProjectShowcase from './ProjectShowcase.astro';
 import ProjectLightbox from './ProjectLightbox.astro';
 
@@ -32,11 +32,19 @@ const t = useTranslations(locale);
     >
       <button
         type="button"
-        data-project-view-button="minimal"
+        data-project-view-button="compact"
         aria-pressed="true"
         class="rounded-md border border-accent bg-accent px-4 py-2 text-sm font-medium text-on-accent hover:bg-accent-hover"
       >
-        {t.projects.minimalView}
+        {t.projects.compactCardsView}
+      </button>
+      <button
+        type="button"
+        data-project-view-button="detail"
+        aria-pressed="false"
+        class="rounded-md border border-strong px-4 py-2 text-sm font-medium text-secondary hover:bg-surface-hover"
+      >
+        {t.projects.detailedCardsView}
       </button>
       <button
         type="button"
@@ -45,14 +53,6 @@ const t = useTranslations(locale);
         class="rounded-md border border-strong px-4 py-2 text-sm font-medium text-secondary hover:bg-surface-hover"
       >
         {t.projects.accordionView}
-      </button>
-      <button
-        type="button"
-        data-project-view-button="cards"
-        aria-pressed="false"
-        class="rounded-md border border-strong px-4 py-2 text-sm font-medium text-secondary hover:bg-surface-hover"
-      >
-        {t.projects.cardView}
       </button>
       <button
         type="button"
@@ -65,14 +65,14 @@ const t = useTranslations(locale);
     </div>
 
     <div
-      data-project-view="minimal"
+      data-project-view="compact"
       class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,20.875rem),1fr))] gap-6 md:gap-8"
     >
       {
         projectData.map((project, index) => {
           const trans = project.translations[locale];
           return (
-            <ProjectMinimalCard
+            <ProjectCompactCard
               title={trans.title}
               summary={trans.summary}
               image={project.image}
@@ -104,15 +104,15 @@ const t = useTranslations(locale);
       }
     </div>
     <div
-      data-project-view="cards"
-      class="mx-auto grid grid-cols-1 gap-8 xl:grid-cols-2"
+      data-project-view="detail"
+      class="mx-auto grid grid-cols-1 gap-8"
       hidden
     >
       {
         projectData.map((project) => {
           const trans = project.translations[locale];
           return (
-            <ProjectCard
+            <ProjectDetailCard
               title={trans.title}
               image={project.image}
               problem={trans.problem}
@@ -175,7 +175,7 @@ const t = useTranslations(locale);
   projectViewButtons.forEach((button) => {
     button.addEventListener('click', () => {
       const selectedView = button.dataset.projectViewButton;
-      const usesWideLayout = selectedView === 'minimal' || selectedView === 'cards';
+      const usesWideLayout = selectedView === 'compact';
       projectViewLayout?.classList.toggle('max-w-7xl', usesWideLayout);
       projectViewLayout?.classList.toggle('max-w-3xl', !usesWideLayout);
 

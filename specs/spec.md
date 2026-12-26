@@ -371,7 +371,8 @@ portfolio/
 │   │   ├── Experience.astro
 │   │   ├── ExperienceItem.astro
 │   │   ├── Projects.astro
-│   │   ├── ProjectCard.astro
+│   │   ├── ProjectCompactCard.astro
+│   │   ├── ProjectDetailCard.astro
 │   │   ├── Skills.astro
 │   │   ├── Contact.astro
 │   │   └── Footer.astro
