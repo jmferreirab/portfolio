@@ -1,4 +1,4 @@
-# Portfolio design systems
+# Portfolio design system
 
 This inventory describes recurring visual patterns in the current site and the carbon-oriented third theme. The semantic token system and all three palettes are implemented in `src/styles/global.css`.
 
@@ -6,45 +6,89 @@ This inventory describes recurring visual patterns in the current site and the c
 
 | Area | Current convention |
 | --- | --- |
-| Typography | System sans stack (`-apple-system`, Segoe UI, Roboto, Arial); bold section headings, relaxed 1.75 body leading, monospace not used as a general style. |
+| Typography | System sans stack (`-apple-system`, `BlinkMacSystemFont`, `Segoe UI`, `Roboto`, `Helvetica Neue`, `Arial`, sans-serif); bold section headings, relaxed 1.75 body leading, monospace not used as a general style. |
 | Layout | Centered constrained content (`max-w-3xl` / `max-w-6xl`), generous section padding (`py-16 md:py-24`), consistent horizontal padding. |
 | Shape | Mostly square section surfaces; small rounded corners for buttons and chips; larger rounded project cards. |
-| Borders | Thin gray separators between sections and content; cards and controls use a slightly stronger border. |
+| Borders | `border-subtle`, `border-strong`, and `border-floating` utilities provide subtle, interactive/control, and elevated outlines. |
 | Motion | Color transitions on links and controls; reduced-motion preference disables animation and transition durations. |
-| Accessibility | Keyboard focus uses a visible blue outline with offset; body and native color scheme follow selected light/dark mode. |
+| Accessibility | Keyboard focus uses `--focus-ring` with an outline and offset; body and native color scheme follow the selected light/dark theme. |
+
+## Semantic token map
+
+The CSS-first Tailwind theme exposes the following semantic utilities. Components should use these roles rather than hard-coded palette values.
+
+| Utility | CSS variable | Purpose |
+| --- | --- | --- |
+| `bg-surface` | `--surface` | Page, header, and primary section surface |
+| `bg-surface-muted` | `--surface-muted` | Alternate section surface |
+| `bg-surface-raised` | `--surface-raised` | Cards, panels, menus, and dialog surfaces |
+| `bg-surface-chip` | `--surface-chip` | Neutral chip or compact badge surface |
+| `bg-surface-hover` | `--surface-hover` | Hover surface for neutral controls |
+| `bg-surface-inverse` | `--surface-inverse` | Inverse footer or dark/contrast surface |
+| `text-primary` | `--text-primary` | Headings and body default |
+| `text-secondary` | `--text-secondary` | Supporting copy and descriptions |
+| `text-muted` | `--text-muted` | Metadata, dates, locations, and quiet labels |
+| `text-hover` | `--text-hover` | Emphasized hover text |
+| `text-inverse-muted` | `--text-inverse-muted` | Supporting copy on inverse surfaces |
+| `text-inverse` | `--text-inverse` | High-emphasis copy on inverse surfaces |
+| `text-accent` / `bg-accent` | `--accent` | Interactive accent text and fills |
+| `bg-accent-progress` | `--accent-progress` | Showcase progress indicator |
+| `bg-accent-showcase-soft` | `--accent-showcase-soft` | Showcase chips and technology labels |
+| `text-accent-hover` / `bg-accent-hover` | `--accent-hover` | Accent hover state |
+| `bg-accent-soft` | `--accent-soft` | Soft selected/tab surface |
+| `text-accent-strong` | `--accent-strong` | Strong accent text on soft surfaces |
+| `text-on-accent` / `bg-on-accent` | `--on-accent` | Foreground content on the accent fill |
+| `outline-focus-ring` | `--focus-ring` | Visible keyboard focus |
+| `bg-overlay-mobile` | `--overlay-mobile` | Mobile navigation scrim |
+| `bg-overlay-dialog` | `--overlay-dialog` | Project dialog scrim |
+| `shadow-showcase` | `--shadow-showcase-token` | Project showcase shadow |
+| `shadow-dialog` | `--shadow-dialog-token` | Project dialog shadow |
 
 ## Existing light theme
 
-The light theme is primarily white with gray hierarchy and blue interactive emphasis. The semantic tokens reference Tailwind 4's own palette variables directly, so the established values do not depend on copied or approximated color literals.
+The light theme uses a nearly white neutral foundation, cool muted surfaces, dark gray text, and a deep blue accent.
 
 | Role | Value | Typical use |
 | --- | --- | --- |
-| Page / primary surface | `--color-white` | Body, hero, experience, skills, cards |
-| Alternate section surface | `--color-gray-50` | About, projects, contact |
-| Primary text | `--color-gray-900` | Body default, headings |
-| Secondary text | `--color-gray-700` | Paragraphs and role descriptions |
-| Muted text | `--color-gray-600`; metadata uses `--color-gray-500` | Supporting links, dates, metadata |
-| Border / divider | `--color-gray-200`; controls use `--color-gray-300` | Section separators, cards, controls |
-| Accent | `--color-blue-600`; focus uses `--color-blue-500` | Links and interactive emphasis |
-| Primary action fill | `--color-blue-600` with white text | Main contact action and selected project-view control |
-| Accent tint | `--color-blue-50` with `--color-blue-700` text | Technology chips and selected states |
+| Page / primary surface | `#fcfdfd` | Body, header, hero, experience, skills |
+| Alternate section surface | `#f4f7f8` | About, projects, contact |
+| Raised/card surface | `#fcfdfd` | Cards, panels, dialog and showcase surfaces |
+| Neutral chip / hover | `#edf2f4` / `#e8eef0` | Chips and neutral control hover |
+| Inverse surface | `--color-gray-900` | Footer |
+| Primary / secondary text | `--color-gray-900` / `--color-gray-700` | Headings, body copy, descriptions |
+| Muted / hover / inverse text | `--color-gray-500` / `--color-gray-900` / `--color-gray-300` / `--color-white` | Metadata, hover text, footer copy |
+| Accent | `#1748a8` | Links and interactive emphasis |
+| Accent hover / strong | `#10377f` | Hover and strong accent text |
+| Accent tint | `#e8eef9` | Selected tabs and technology chips |
+| Accent foreground | `--color-white` | Text on the accent fill |
+| Borders | `--color-gray-200` / `--color-gray-300` / `--color-gray-800` | Separators, controls, elevated outlines |
+| Focus ring | `#2863c7` | Visible keyboard focus |
+| Mobile / dialog scrims | `rgb(0 0 0 / 0.5)` / `--color-slate-950` | Navigation and dialog overlays |
+| Showcase / dialog shadows | `0 5px 5px 0 rgb(0 0 0 / 0.31)` / `0 10px 30px 5px rgb(17 33 50 / 0.44)` | Project showcase and dialog elevation |
 
 ## Existing blue-dark theme
 
-Dark mode is predominantly Tailwind gray rather than a fully custom blue palette. The blue hue appears in interactive accents, while section surfaces alternate between near-black and dark gray. The tokens reference the same Tailwind 4 variables that the original `dark:` utilities used, with separate semantic roles where the old surfaces had different values.
+Dark mode is predominantly Tailwind gray rather than a fully custom blue palette. The blue hue appears in interactive accents, while section surfaces alternate between near-black and dark gray.
 
 | Role | Value | Typical use |
 | --- | --- | --- |
-| Page / primary surface | `--color-gray-950` | Body, hero, experience, skills, header |
+| Page / primary surface | `--color-gray-950` | Body, header, hero, experience, skills |
 | Alternate section surface | `--color-gray-900` | About, projects, contact |
-| Raised/card surface | `--color-gray-800` | Project cards, showcase panels, skill chips |
-| Primary text | `--color-gray-100` | Headings and body default |
-| Secondary text | `--color-gray-300` | Paragraphs and descriptions |
-| Muted text | `--color-gray-400`; metadata and disabled states retain their own roles | Dates, supporting links, quiet controls |
-| Border / divider | `--color-gray-800`; control, footer, and project dividers retain their original shades | Section separators, cards, controls |
-| Accent | `--color-blue-400`; hover and labels use `--color-blue-300` | Links, focus, labels |
-| Primary action fill | `--color-blue-600` with white text; selected project view uses `--color-blue-500` | Main contact action and selected project-view control |
-| Accent tint | `--color-blue-950`; showcase project chips retain `#161c2f` | Technology chips and selected tabs |
+| Raised/card surface | `--color-gray-800` | Project cards, showcase panels, dialog surfaces |
+| Neutral chip / hover | `--color-gray-800` / `--color-gray-700` | Chips and neutral control hover |
+| Inverse surface | `--color-gray-950` | Inverse footer or contrast surface |
+| Primary / secondary text | `--color-gray-100` / `--color-gray-300` | Headings, body copy, descriptions |
+| Muted / hover text | `--color-gray-400` / `--color-gray-200` | Dates, supporting links, emphasized hover text |
+| Inverse text | `--color-gray-400` / `--color-gray-100` | Muted and essential text on inverse surfaces |
+| Accent / accent hover | `--color-blue-400` / `--color-blue-300` | Links, labels, and hover emphasis |
+| Accent progress | `--color-gray-400` | Showcase progress indicator |
+| Accent soft / showcase soft / strong | `--color-blue-950` / `#161c2f` / `--color-blue-300` | Selected tabs, chips, and labels |
+| Accent foreground | `--color-gray-950` | Text on the accent fill |
+| Borders | `--color-gray-800` / `--color-gray-700` | Separators, cards, controls |
+| Focus ring | `#60a5fa` | Visible keyboard focus |
+| Mobile / dialog scrims | `rgb(0 0 0 / 0.5)` / `--color-slate-950` | Navigation and dialog overlays |
+| Floating border | `--color-gray-800` | Elevated or floating outlines |
+| Showcase / dialog shadows | `0 5px 5px 0 rgb(0 0 0 / 0.31)` / `0 10px 30px 10px rgb(17 33 50 / 1)` | Project showcase and dialog elevation |
 
 ## Recurring surface patterns
 
@@ -67,15 +111,19 @@ The third theme uses a neutral charcoal foundation with a subtle cool cast, cris
 | Page / primary surface | `#17191c` | Body, header, hero, main sections |
 | Alternate section surface | `#1d2024` | Alternating sections and footer transition |
 | Raised/card surface | `#24282d` | Cards, showcase panels, menus |
-| Higher control surface | `#2b3036` | Hover and active neutral controls |
-| Primary text | `#f2f4f7` | Headings and essential copy |
-| Secondary text | `#c2c8d0` | Paragraphs and descriptions |
-| Muted text | `#929ba6` | Dates, locations, supporting metadata |
-| Border / divider | `#343a42` | Section rules, card edges, control outlines |
-| Accent | `#78aaff` | Links, focus, selected states; preserve the existing blue identity |
-| Primary action fill | `#78aaff` with `#111827` text | Main contact action and selected project-view control |
-| Accent hover | `#a0c2ff` | Link hover and emphasized icon states |
-| Accent tint | `#26364d` | Chips and selected tabs, with `#c6dcff` text |
+| Neutral chip / hover | `#24282d` / `#2b3036` | Chips and active neutral controls |
+| Inverse surface | `#17191c` | Inverse footer or contrast surface |
+| Primary / secondary text | `#f2f4f7` / `#c2c8d0` | Headings, essential copy, descriptions |
+| Muted / hover / inverse text | `#929ba6` / `#f2f4f7` / `#929ba6` / `#f2f4f7` | Supporting metadata and emphasized/quiet text |
+| Accent | `#78aaff` | Links and selected states |
+| Accent hover / strong | `#a0c2ff` / `#c6dcff` | Hover emphasis and labels |
+| Accent progress | `#78aaff` | Showcase progress indicator |
+| Accent tint / showcase tint | `#26364d` | Chips and selected tabs |
+| Accent foreground | `#111827` | Text on the accent fill |
+| Borders | `#343a42` / `#454d57` / `#343a42` | Section rules, card edges, controls |
+| Focus ring | `#91baff` | Visible keyboard focus |
+| Mobile / dialog scrims | `rgb(10 12 15 / 0.58)` / `rgb(10 12 15 / 0.78)` | Navigation and dialog overlays |
+| Showcase / dialog shadows | `0 5px 5px 0 rgb(0 0 0 / 0.34)` / `0 10px 30px 5px rgb(0 0 0 / 0.5)` | Project showcase and dialog elevation |
 
 ### Application notes
 
@@ -89,6 +137,6 @@ The third theme uses a neutral charcoal foundation with a subtle cool cast, cris
 - Global token, body defaults, focus, and reduced motion: `src/styles/global.css`
 - Header and mobile navigation: `src/components/Header.astro`, `src/components/MobileMenuSidebar.astro`
 - Main section and content surfaces: `Hero.astro`, `About.astro`, `Experience.astro`, `ExperienceItem.astro`, `Projects.astro`, `ProjectCompactCard.astro`, `ProjectDetailCard.astro`, `Skills.astro`, `Contact.astro`, and `Footer.astro` under `src/components/`
-- Dense project display and dialog surfaces: `src/components/ProjectShowcase.astro`
+- Dense project display and dialog surfaces: `src/components/ProjectShowcase.astro`, `src/components/ProjectLightbox.astro`, `src/components/ProjectAccordionCard.astro`
 
 Components use semantic tokens for recurring colors. A few roles remain intentionally distinct because the original surfaces used different colors, such as control borders, metadata, selected project states, and showcase chips.
